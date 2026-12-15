@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#92c6e5">
-<title>滚轮一切正常 · 遗迹跑酷</title>
-<meta name="description" content="一台用鼠标滚轮玩的小游戏机。跃过断桥，滑过石门，带着金羽穿越失落的空中城。还有雪崩追逐、飞行、火球战等九种玩法。">
+<title>滚轮一切正常 · 遗迹跑酷与无尽挑战</title>
+<meta name="description" content="一台用鼠标滚轮玩的小游戏机。在遗迹跑酷挑战随机无尽路线，跳过滚石、滑过摆钟，看看你能跑多远。还有雪崩追逐、飞行、火球战等九种玩法。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='4' y='2' width='40' height='44' rx='16' fill='%234e76f6' stroke='%23192b4a' stroke-width='3'/%3E%3Cpath stroke='%23192b4a' stroke-width='5' stroke-linecap='round' d='M17 20v5m14-5v5'/%3E%3Cpath stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none' d='M18 31q6 5 12 0'/%3E%3C/svg%3E">
 <style>* {box-sizing:border-box}
 :root{
@@ -552,6 +552,64 @@ input[type=range]{cursor:pointer;width:48%;margin:0}
 }
 /* The runner shares the wide playfield and the compact control bar. */
 .mode[data-mode=ruins]:not([aria-pressed=true]) .icon{color:#087165}
+#ruinRoutes{display:none}
+#panel[data-mode=ruins] #ruinRoutes{
+  display:flex;flex:none;align-items:stretch;padding:3px;gap:2px;
+  background:#d8ece4;border:1px solid #9fc5b8;border-radius:13px;
+  box-shadow:inset 0 1px 2px #215c4b20;
+}
+#ruinRoutes button{
+  min-height:clamp(29px,2.88cqw,37px);padding:0 .76em;gap:.32em;
+  border-radius:9px;white-space:nowrap;font-size:clamp(13px,1.32cqw,16px);
+  font-weight:800;color:#225448;
+}
+#ruinRoutes button:hover{background:#f6ffed}
+#ruinRoutes button[aria-pressed=true]{
+  background:#096657;color:white;box-shadow:inset 0 1px #ffffff40,0 2px 2px #0e403040;
+}
+#ruinRoutes #endless[aria-pressed=true]{background:#3d357e;color:#fffced}
+#endless[aria-pressed=true] .icon{color:#ffdf67}
+#ruinRoutes button:active{transform:translateY(1px)}
+#panel[data-mode=ruins][data-route=endless] #meterA .icon{color:#5949a1}
+#panel[data-mode=ruins][data-route=endless]{background:#f7f6ff}
+/* The endless start and results already show the best distance in the scene. */
+#panel[data-mode=ruins][data-route=endless] #badge{display:none}
+@container(max-width:1080px){
+  #panel[data-mode=ruins] #badge{display:none}
+  #ruinRoutes button{padding-inline:.55em}
+}
+@container(max-width:930px){
+  #panel[data-mode=ruins] .meterName,#ruinRoutes .icon{display:none}
+  #panel[data-mode=ruins] #stats{gap:8px}
+}
+@container(max-width:730px){
+  #panel[data-mode=ruins] #ruinRoutes{padding:2px;border-radius:10px}
+  #ruinRoutes button{padding-inline:6px;border-radius:7px}
+}
+@container(max-width:640px){
+  #panel[data-mode=ruins] #extra .opt{display:none}
+  #panel[data-mode=ruins] #alt .icon{display:none}
+}
+@container(max-width:530px){
+  #panel[data-mode=ruins] #meterB{display:none}
+  #panel[data-mode=ruins] .panelHead{padding-inline:5px;gap:2px}
+  #ruinRoutes button{font-size:12px;min-height:28px;padding-inline:5px}
+}
+@container(max-width:405px){
+  #panel[data-mode=ruins] #meterA .meterIcon{display:none}
+  #panel[data-mode=ruins] #meterA b{font-size:15px}
+  #ruinRoutes button{padding-inline:4px}
+}
+@container(max-width:349px){
+  #panel[data-mode=ruins] #alt .icon{display:block}
+  #panel[data-mode=ruins] #alt .opt{display:none}
+  #panel[data-mode=ruins] .mini{min-width:26px}
+  #panel[data-mode=ruins] #ruinRoutes{padding:1px;gap:0}
+}
+@media(max-height:510px){
+  #panel[data-mode=ruins] #ruinRoutes{padding:1px}
+  #ruinRoutes button{min-height:24px}
+}
 #panel[data-mode=ruins]{background:#f1fcf5}
 #panel[data-mode=ruins] #meterA .icon{color:#056957}
 #panel[data-mode=ruins][data-cue=leap] .prompt{background:#ffe47a;color:#573113}
@@ -586,6 +644,8 @@ html.reduce *{transition:none!important;animation:none!important}
     <symbol id="i-speed" viewBox="0 0 24 24"><path d="M3 17.5a9.8 9.8 0 1 1 18 0H3Zm9-3 5.5-6.6M6 11l1 .4M8.8 7.5l.7 1.2"/><circle cx="12" cy="14.5" r="1.2" fill="currentColor"/></symbol>
     <symbol id="i-cup" viewBox="0 0 24 24"><path d="M6 3h12v4c0 5-2 8-6 8S6 12 6 7ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v5m-4 1h8"/></symbol>
     <symbol id="i-flight" viewBox="0 0 24 24"><path d="m2 10 20-7-7 19-4-8Zm9 4L22 3M7.5 13l-2 2m2 2L4 20"/></symbol>
+    <symbol id="i-endless" viewBox="0 0 26 24"><path d="M13 12C9.7 7.3 8 6.5 5.9 6.5a5.5 5.5 0 0 0 0 11c4.7 0 8.9-11 14.2-11a5.5 5.5 0 0 1 0 11c-2 0-4-1.4-5.2-3" stroke-width="2.7"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 21V4c6-5 9 5 16 0v11c-6 4-10-5-16 0"/></symbol>
     <symbol id="i-ruins" viewBox="0 0 24 24"><path d="M2 21h20M4 18h16M5 18V9h14v9M9 18v-5h6v5M3 9V6h4V3h10v3h4v3Z"/><path d="m12 4 3 3-3 3-3-3z" fill="#ffbd32" stroke-width="1.6"/></symbol>
     <symbol id="i-snow" viewBox="0 0 24 24"><path d="M2 20 11.5 3l4.86 8.9 1.95-3.1L23 20Z"/><path d="m7 11 3 1.6 2.4-2 2.4 2.8 1.56-1.5-2.21 3.64M2 5h3M3.5 3.5v3"/></symbol>
     <symbol id="i-crystal" viewBox="0 0 24 24"><path d="M12 1v22M2.47 6.5l19.06 11m-19.06 0 19.06-11M9 3l3 3 3-3M9 21l3-3 3 3M2.7 10l4-1-1.08-4.14M21.3 14l-4 1 1.08 4.14M2.7 14l4 1-1.08 4.14M21.3 10l-4-1 1.08-4.14" stroke-width="2.2"/></symbol>
@@ -656,6 +716,10 @@ html.reduce *{transition:none!important;animation:none!important}
               <div id="stats">
                 <span class="meter" id="meterA"><span class="meterIcon"></span><span class="meterName"></span><b>0</b></span>
                 <span class="meter" id="meterB"><span class="meterIcon"></span><span class="meterName"></span><b>0</b></span>
+              </div>
+              <div id="ruinRoutes" role="group" aria-label="跑酷模式">
+                <button id="journey" type="button" aria-pressed="true" title="闯关，跑到 720 米的太阳门（E 切换）"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>闯关</button>
+                <button id="endless" type="button" aria-pressed="false" title="无尽，随机机关，越跑越快（E 切换）"><svg class="icon" aria-hidden="true"><use href="#i-endless"/></svg>无尽</button>
               </div>
               <div id="combo" role="img" title="连续完美弹反 3 次，下一发火球造成 3 倍伤害">
                 <span id="comboLabel">连击</span>
@@ -737,7 +801,7 @@ html.reduce *{transition:none!important;animation:none!important}
     <label>减少动效<input type="checkbox" id="less"></label>
     <label id="quakeRow">受击震屏<input type="checkbox" id="quake" checked></label>
     <label>音量<input type="range" id="volume" min="0" max="100" step="5" value="45"></label>
-    <p class="key-help">按 1 到 9 切换玩法，↑ ↓ 代替滚轮。P 暂停飞行、火球战、滑雪或跑酷，M 切换声音，R 重来，F 全屏，Esc 关闭弹窗。</p>
+    <p class="key-help">按 1 到 9 切换玩法，↑ ↓ 代替滚轮。P 暂停飞行、火球战、滑雪或跑酷。E 切换闯关和无尽，M 切换声音，R 重来，F 全屏，Esc 关闭弹窗。</p>
     <p class="aside">“检测”只是开场彩蛋。设置、图鉴和游戏纪录只保存在本机。</p>
   </div>
 </dialog>
@@ -1440,10 +1504,101 @@ const Snow=(()=>{
 if(typeof module!=='undefined'&&module.exports)module.exports=Snow;
 
 
+/* A reproducible stream, independent of frame rate and of the player's inputs.
+   Every gate belongs to the same world coordinates as its drawing and its cue. */
+const Causeway=(()=>{
+  'use strict';
+  const section=250;
+  const types={1:'石栏',2:'断桥',3:'滚石',4:'升降台','-1':'低门','-2':'摆钟','-3':'光幕'};
+  const variety=[1,2,3,4,-1,-2,-3];
+  const speed=x=>14+18*x/(x+820);
+  const warning=x=>.63-.17*x/(x+850);
+  function seed(){
+    return Math.floor(Math.random()*4294967296)>>>0;
+  }
+  // Mulberry32. The seed is all that is needed for a rematch.
+  function random(r){
+    let z=r.rng=(r.rng+0x6D2B79F5)>>>0;
+    z=Math.imul(z^(z>>>15),z|1);
+    z^=z+Math.imul(z^(z>>>7),z|61);
+    return ((z^(z>>>14))>>>0)/4294967296;
+  }
+  function choose(r){
+    const prev=r.gates.at(-1),before=r.gates.at(-2);
+    // A bag avoids long droughts. Never ask for three identical gestures in a row.
+    const allowed=k=>prev?.k!==k&&!(prev&&before&&prev.dir===before.dir&&prev.dir===Math.sign(k));
+    let pool=r.bag.filter(allowed);
+    if(!pool.length){
+      if(!r.bag.length)r.bag=variety.slice();
+      pool=r.bag.filter(allowed);
+      if(!pool.length)pool=variety.filter(allowed);
+    }
+    const k=pool[Math.floor(random(r)*pool.length)];
+    const ix=r.bag.indexOf(k);
+    if(ix>=0)r.bag.splice(ix,1);
+    return k;
+  }
+  function extend(r){
+    const prev=r.gates.at(-1),k=choose(r),dir=Math.sign(k);
+    let x;
+    if(!prev){
+      x=39+Math.floor(random(r)*7);
+    }else{
+      const p=prev.x/(prev.x+570);
+      const rapid=r.left>0;
+      // Specify gaps in seconds first. Budget for acceleration and the recovery
+      // from the last action, even for two successive jumps at maximum speed.
+      let seconds;
+      if(rapid){
+        seconds=1.38-.47*p+random(r)*.18;
+        r.left--;
+      }else{
+        seconds=2.32-.91*p+random(r)*.38;
+        if(prev.x>120&&random(r)<.34+.52*p)r.left=1+(prev.x>340&&random(r)<.64?1:0);
+      }
+      seconds=Math.max(seconds,prev.dir===dir?1.11:.94);
+      x=prev.x+Math.ceil(seconds*speed(prev.x+seconds*32));
+      // Keep both sides of a milestone free of collisions for a short breather.
+      const line=(Math.floor(prev.x/section)+1)*section;
+      if(x>line-speed(line)*.64){
+        x=Math.max(x,line+Math.ceil(speed(line)*(1.35+random(r)*.26)));
+        r.left=0;
+      }
+    }
+    r.gates.push({x,k,id:r.count++,dir,name:types[k],side:random(r)<.5?-1:1});
+  }
+  function fill(r,x){
+    // Only the visible stretch and a short look-ahead stay in memory.
+    while(r.gates.length&&r.gates[0].x<x-12){r.gates.shift();r.first++;}
+    while(!r.gates.length||r.gates.at(-1).x<x+185)extend(r);
+    for(;r.coinX<=x+138;r.coinX+=4){
+      const cx=r.coinX,o=r.gates.find(g=>Math.abs(g.x-cx)<8);
+      if(o&&Math.abs(o.x-cx)<2.2)continue;
+      r.coins.push({x:cx,z:o?(o.dir>0?1.65-.021*(cx-o.x)**2:.27):.63});
+    }
+    r.refresh=x+36;
+  }
+  function create(value=seed()){
+    const r={seed:value>>>0,rng:value>>>0,count:0,first:0,left:0,gates:[],coins:[],coinX:8,bag:[]};
+    fill(r,0);
+    return r;
+  }
+  function update(q){
+    const r=q.track;
+    if(q.x<r.refresh)return;
+    r.coins.splice(0,q.nextCoin);q.nextCoin=0;
+    fill(r,q.x);
+  }
+  return {section,speed,warning,create,update};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=Causeway;
+
+
 /* The causeway. Distances are metres, physics and inputs share a 120 Hz clock. */
 const Ruins=(()=>{
   'use strict';
-  const finish=720,step=1/120;
+  const path=typeof module!=='undefined'&&module.exports?require('./causeway.js'):Causeway;
+  const finish=720,step=1/120,section=path.section;
   // The first courtyard teaches the two gestures. Later passages pair and then syncopate them.
   const course=[
     [43,1],[82,-1],[119,2],[151,-1],[182,1],[207,2],[234,-1],
@@ -1456,14 +1611,24 @@ const Ruins=(()=>{
     if(o&&Math.abs(o.x-x)<2.2)continue;
     coins.push({x,z:o?(o.dir>0?1.65-.021*(x-o.x)**2:.27):.63});
   }
-  const fresh=()=>({phase:'ready',gentle:false,x:0,clock:0,acc:0,speed:14,index:0,heart:3,
+  const fresh=(endless=false,seed)=>({endless,track:endless?path.create(seed):null,
+    target:0,training:false,brokenAt:-4,sector:0,topSpeed:0,phase:'ready',gentle:false,x:0,clock:0,acc:0,speed:14,index:0,heart:3,
     nextCoin:0,coins:0,bonus:0,streak:0,perfect:0,record:0,passed:0,wing:false,rescues:0,
     dir:0,act:-3,hit:-4,saved:-4,mark:null,lastCoin:-3,lastStep:0,cued:-1,ended:0,best:false});
   const live=q=>q.phase==='run',done=q=>q.phase==='won'||q.phase==='lost';
   const ticking=q=>live(q)||(done(q)&&q.clock-q.ended<2.6);
   const score=q=>Math.floor(q.x)*2+q.bonus+q.coins*10;
-  const eta=q=>course[q.index]?(course[q.index].x-q.x)/q.speed:Infinity;
-  const peek=q=>course[q.index];
+  const gates=q=>q.endless?q.track.gates:course;
+  const treasure=q=>q.endless?q.track.coins:coins;
+  const peek=(q,offset=0)=>gates(q)[q.index+offset-(q.track?.first||0)];
+  const eta=q=>{
+    const next=peek(q);
+    return next?(next.x-q.x)/q.speed:Infinity;
+  };
+  const warning=q=>q.endless?path.warning(q.x):.63;
+  const limit=(q,d)=>q.endless?warning(q)+(d>0?.25:.19):d>0?.91:.84;
+  const matches=q=>!!peek(q)&&active(q)===peek(q).dir&&age(q)+eta(q)<=limit(q,peek(q).dir);
+  const kmh=q=>Math.round(q.speed*3.6*(q.gentle?.7:1));
   const duration=d=>d===1?1.04:.94;
   const age=q=>q.clock-q.act;
   const active=q=>q.dir&&age(q)<duration(q.dir)?q.dir:0;
@@ -1473,15 +1638,19 @@ const Ruins=(()=>{
     return 1.95*4*t*(1-t);
   }
   const pose=q=>active(q)===-1?Math.min(1,age(q)*11,(duration(-1)-age(q))*8):0;
-  const ready=q=>eta(q)<=.63&&eta(q)>=.16;
+  const ready=q=>eta(q)<=warning(q)&&eta(q)>=.16;
   function pause(q){if(!live(q))return false;q.phase='paused';return true;}
   function input(q,d){
     if(q.phase==='paused'){q.phase='run';return {kind:'resume'};}
     if(done(q)){
       if(q.clock-q.ended<.45)return null;
-      Object.assign(q,fresh(),{gentle:q.gentle});
+      const same=q.endless&&d<0;
+      Object.assign(q,fresh(q.endless,same?q.track.seed:undefined),{gentle:q.gentle});
+      if(same)d=1;
     }
-    if(q.phase==='ready')q.phase='run';
+    if(q.phase==='ready'){
+      q.phase='run';q.training=q.gentle;
+    }
     if(q.clock-q.hit<.31)return null;
     // A reversal brings the runner down immediately. Ignore the tail of a fast wheel flick.
     if(active(q)&&((d===q.dir&&age(q)<.69)||age(q)<.115))return null;
@@ -1490,8 +1659,8 @@ const Ruins=(()=>{
   }
   function resolve(q,o,events){
     const elapsed=age(q);
-    const ok=active(q)===o.dir&&elapsed<=(o.dir===1?.91:.84);
-    const gold=ok&&elapsed>=.115&&elapsed<=.655;
+    const ok=active(q)===o.dir&&elapsed<=limit(q,o.dir);
+    const gold=ok&&elapsed>=.115&&elapsed<=warning(q)+.025;
     const mark=(word,type)=>{q.mark={at:q.clock,word,type,id:o.id};};
     if(gold){
       q.streak++;q.perfect++;q.passed++;q.record=Math.max(q.record,q.streak);
@@ -1515,13 +1684,23 @@ const Ruins=(()=>{
   function tick(q,events){
     q.clock+=step;
     if(!live(q))return;
-    q.speed=(14+4.2*q.x/finish)*(q.clock-q.hit<.35?.48:1);
-    q.x=Math.min(finish,q.x+q.speed*step);
+    q.speed=(q.endless?path.speed(q.x):14+4.2*q.x/finish)*(q.clock-q.hit<.35?.48:1);
+    q.x+=q.speed*step;
+    if(q.endless){
+      path.update(q);q.topSpeed=Math.max(q.topSpeed,kmh(q));
+      if(q.x>=(q.sector+1)*section){
+        q.sector++;q.bonus+=250;events.push({kind:'sector',n:q.sector});
+      }
+      if(q.target>0&&!q.best&&Math.floor(q.x)>q.target){
+        q.best=true;q.brokenAt=q.clock;events.push({kind:'record'});
+      }
+    }else q.x=Math.min(finish,q.x);
     const o=peek(q);
-    if(o&&eta(q)<=.63&&q.cued!==o.id){q.cued=o.id;events.push({kind:'cue',up:o.dir>0});}
+    if(o&&eta(q)<=warning(q)&&q.cued!==o.id){q.cued=o.id;events.push({kind:'cue',up:o.dir>0});}
     if(o&&q.x>=o.x)resolve(q,o,events);
-    while(coins[q.nextCoin]?.x<=q.x){
-      const coin=coins[q.nextCoin++];
+    const line=treasure(q);
+    while(line[q.nextCoin]?.x<=q.x){
+      const coin=line[q.nextCoin++];
       if(Math.abs(height(q)+.61-.34*pose(q)-coin.z)<.95||q.wing){
         q.coins++;q.lastCoin=q.clock;
         if(q.coins%3===1)events.push({kind:'coin'});
@@ -1532,7 +1711,7 @@ const Ruins=(()=>{
       q.lastStep=foot;
       if(!active(q)&&q.clock-q.hit>.36)events.push({kind:'foot',left:!!(foot%2)});
     }
-    if(!q.heart||q.x>=finish){
+    if(!q.heart||(!q.endless&&q.x>=finish)){
       q.phase=q.heart?'won':'lost';q.ended=q.clock;
       if(q.heart)q.bonus+=500+q.heart*100;
       events.push({kind:q.phase});
@@ -1550,22 +1729,23 @@ const Ruins=(()=>{
     return events;
   }
   function hint(q){
-    if(q.phase==='ready')return ['上滚出发，跳石栏、滑过低门','up','start'];
+    if(q.phase==='ready')return [q.endless?'上滚开跑，跟着亮箭头跳或滑':'上滚出发，跳石栏、滑过低门','up','start'];
     if(q.phase==='paused')return ['滚一下或按 P 继续','play','pause'];
+    if(done(q)&&q.endless)return ['↑ 换条路　↓ 原路再战','','end'];
     if(done(q))return [q.phase==='won'?'太阳门开启！上滚再跑一趟':'体力用完了，上滚重试','up','end'];
     const o=peek(q);
     if(!o)return ['太阳门就在前面！','ruins','finish'];
     const up=o.dir===1,ic=up?'up':'down',sec=eta(q);
-    const matched=active(q)===o.dir&&age(q)+sec<=(up?.91:.84);
-    if(sec<.92&&matched)return [up?'腾空越过'+o.name+'！':'贴地滑过低门！',ic,'safe'];
-    if(sec<=.63)return [up?'现在上滚，跳过'+o.name+'！':'现在下滚，滑过低门！',ic,up?'leap':'duck'];
+    if(sec<.92&&matches(q))return [up?'腾空越过'+o.name+'！':'贴地滑过'+o.name+'！',ic,'safe'];
+    if(sec<=warning(q))return [up?'现在上滚，跳过'+o.name+'！':'现在下滚，滑过'+o.name+'！',ic,up?'leap':'duck'];
     if(sec<=1.17)return [o.name+'靠近，等箭头亮起',ic,'wait'];
     if(q.clock-q.hit<.55)return ['撞到了，跟着箭头找节奏','ruins','hit'];
+    if(q.endless&&q.clock-q.brokenAt<1.15)return ['超越最远纪录！','cup','safe'];
     if(q.wing)return ['金羽守护中，能抵消一次失误','star','safe'];
     if(q.streak%3===2)return ['再完美一次，召唤金羽！','star','safe'];
     return ['↑ 上滚跳跃　↓ 下滚滑铲','','run'];
   }
-  return {finish,course,coins,fresh,live,done,ticking,score,eta,peek,active,age,height,pose,ready,pause,input,advance,hint};
+  return {finish,section,course,coins,gates,treasure,warning,matches,kmh,fresh,live,done,ticking,score,eta,peek,active,age,height,pose,ready,pause,input,advance,hint};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Ruins;
 
@@ -1609,11 +1789,11 @@ const Roll = (() => {
   });
   const blankAlbum = () => ({count:0,record:fishKinds.map(()=>0)});
   function newGame(){
-    return {mode:'free',album:blankAlbum(),records:{flight:0,wins:0,clears:0,snow:0,ruins:0},...fresh()};
+    return {mode:'free',album:blankAlbum(),records:{flight:0,wins:0,clears:0,snow:0,ruins:0,endless:0,endlessSlow:0},...fresh()};
   }
   function reset(s, mode=s.mode){
     const prev = s[mode];
-    const piece = fresh()[mode];
+    const piece = mode==='ruins'&&prev.endless?ruins.fresh(true):fresh()[mode];
     if(mode==='free') piece.plain=prev.plain;
     if(mode==='music') piece.voice=prev.voice;
     if(mode==='weave') piece.palette=prev.palette;
@@ -1962,6 +2142,11 @@ const AudioToy = (() => {
         break;
       }
       case 'save': rush(t,310,3900,.58,.18);tone(880,.56,.19,.39);tone(1320,.56,.11,1,.09);break;
+      case 'sector':
+        [392,523,784].forEach((f,i)=>tone(f,.51,.14,1,.079*i));
+        rush(t,300,1960,.49,.074);break;
+      case 'record':
+        [523,659,784,1046].forEach((f,i)=>tone(f,.53,.125,1,i*.07));break;
       case 'hit': rush(t,1600,130,.43,.21);tone(67,.38,.31,2.48);break;
       case 'lost': [392,330,220,146].forEach((f,i)=>tone(f,.5,.19,1,.1*i));break;
       case 'won': [392,523,659,784,1046,1318,1568].forEach((f,i)=>{tone(f,.96,.22,1,i*.099);tone(f/2,1,.13,1,i*.099);});break;
@@ -4690,6 +4875,167 @@ const Powder=(()=>{
 })();
 
 
+/* Moving mechanisms share the bridge's world coordinates. All motion which
+   determines clearance is a function of distance, including during a pause. */
+const Relics=(()=>{
+  'use strict';
+  const {rect,oval,dot,line,path,grad,glint,text,tau}=Art,{clamp}=Roll;
+  const ink='#142e40',amber='#ffd455',sand='#fff3b0',jade='#4ff4d4',aqua='#bcfff5';
+  const poly=(c,points,a,b,w=1)=>path(c,points,a,b,w,true);
+  const gem=(c,x,y,r,a,b,w=1)=>poly(c,[[x,y-r],[x+r,y],[x,y+r],[x-r,y]],a,b,w);
+  const {sin,cos}=Math;
+  function chevron(c,x,y,r,dir,color){
+    path(c,[[x-r,y+dir*r*.5],[x,y-dir*r*.4],[x+r,y+dir*r*.5]],null,color,r*.49);
+  }
+  function disc(c,r,blue,angle){
+    c.save();c.rotate(angle);c.scale(r/29,r/29);
+    const edge=blue?'#258580':'#aa4a28',accent=blue?jade:amber,highlight=blue?aqua:sand;
+    const rim=[];
+    for(let j=0;j<14;j++)rim.push([cos(j*tau/14)*29,sin(j*tau/14)*29]);
+    poly(c,rim,edge,ink,2.6);
+    for(let j=0;j<14;j++){
+      c.rotate(tau/14);
+      line(c,0,-26,0,-21,j%2?ink:highlight,2.5);
+    }
+    dot(c,0,0,20,ink,accent,2.2);
+    dot(c,0,0,14,edge);gem(c,0,0,16,accent,highlight,1.3);gem(c,0,0,8,edge);
+    glint(c,0,0,5.5,highlight);c.restore();
+  }
+  function boulder(c,R,d,side,t,still){
+    const dx=side*R*.81*clamp(d/21,-1,1);
+    oval(c,0,0,R*.7,5,'#51302155');
+    for(const s of [-1,1]){
+      line(c,s*R*.69,0,s*R*.69,-28,ink,5);gem(c,s*R*.69,-28,9,amber,ink,1.7);
+    }
+    oval(c,dx,0,32,5.5,'#24152391');
+    if(!still)for(let i=0;i<8;i++){
+      const u=(i/8+t*1.8)%1;
+      dot(c,dx+side*(18+u*53),-4-9*sin(Math.PI*u),6*(1-u),'#fff4c888');
+    }
+    c.save();c.translate(dx,-29);disc(c,28,false,still?0:-dx/27);
+    path(c,[[-18,-15],[-8,-25,4,-23]],null,'#fffbc495',3);c.restore();
+  }
+  function lift(c,R,d,side){
+    oval(c,0,-1,R*.82,8,'#40271595');
+    const w=R*.26;
+    for(let i=-2;i<=2;i++){
+      const x=i*w,h=8+(42-Math.abs(i)*7)*clamp((23-d+i*side*1.1)/15,0,1);
+      rect(c,x-w*.46,-h,w*.92,h,2,'#9e432d',ink,2);
+      rect(c,x-w*.37,-h+4,w*.74,Math.max(0,h-6),1,'#d96832');
+      rect(c,x-w*.48,-h,w*.96,6,1,'#ffe47e',ink,1.4);
+      if(h>20)chevron(c,x,12-h*.83,Math.min(w*.24,9),1,sand);
+      if(h>28)line(c,x,-h+24,x,-3,'#ffb348',3);
+    }
+  }
+  function tower(c,R,h){
+    for(const sign of [-1,1]){
+      const x=sign*R*.8;
+      rect(c,x-13,-h,26,h,2,'#175763',ink,2.5);
+      rect(c,x-8,-h,9,h,1,'#498c7a');
+      rect(c,x-17,-13,34,13,2,'#36626a',ink,2);
+      rect(c,x-16,-18,32,5,1,'#ffce6e',ink,1.4);
+      for(let j=0;j<3;j++)gem(c,x,31-h+32*j,7,j===1?amber:jade,ink,1.3);
+    }
+    rect(c,-R*.89,-h-7,R*1.78,18,3,'#235562',ink,2.4);
+    rect(c,-R*.89,-h-10,R*1.78,6,2,'#e5b958',ink,1.5);
+    for(let i=-5;i<=5;i++)gem(c,i*R*.14,-h+2,4,jade);
+  }
+  function pendulum(c,R,d,side,still){
+    tower(c,R,163);
+    const angle=still?0:side*.94*sin(clamp(d/11,-1.57,3.1));
+    const offset=91*sin(angle);
+    oval(c,offset,0,38,6,'#112e415c');
+    c.save();c.translate(0,-163);c.rotate(-angle);
+    for(let j=0;j<6;j++){
+      const w=j%2?4:6;
+      rect(c,-w,2+j*12,2*w,17,4,'#175659',ink,2);
+      rect(c,1-w,5+j*12,2*w-2,9,2,j%2?jade:'#ffc056');
+    }
+    dot(c,0,0,12,'#efb049',ink,2);dot(c,0,0,5,ink);
+    c.translate(0,91);disc(c,31,true,angle);c.restore();
+    for(const s of [-1,1]){
+      const x=s*R*.49;
+      chevron(c,x,-85,10,-1,ink);chevron(c,x,-86,9,-1,jade);
+    }
+  }
+  function curtain(c,R,d,t,still){
+    const w=R*.78,h=clamp((28-d)/15,0,1)*65+23;
+    tower(c,R,137);
+    const g=grad(c,0,-126,0,h-126,['#0c3e63d9','#127b87d9','#36cec6cc','#82fff0f2']);
+    rect(c,-w,-126,2*w,h,0,g,ink,1.4);
+    for(let j=-7;j<=7;j++){
+      const f=still?.5:(t*1.37+(j+8)*.71)%1,x=w*j/8;
+      line(c,x,-126,x,h-126,'#a0ffed63',2.6);
+      line(c,x,-126+(h-11)*f,x,-116+(h-11)*f,'#f1fff8ce',2);
+      if(j%3===0)chevron(c,x,-116+h*.52,Math.min(9,h*.18),-1,aqua);
+    }
+    rect(c,-w,-128+h,2*w,5,2,aqua,ink,1.6);
+    line(c,-w,-127+h,w,-127+h,jade,2.7);
+    oval(c,0,1,w*.95,6,'#27e5d25e');
+  }
+  function mechanism(c,v,o,q,t,still){
+    const d=o.x-q.x,R=v.b/v.s;
+    c.save();c.translate(v.x,v.y);c.scale(v.s,v.s);
+    c.globalAlpha*=clamp((47-d)/11,0,1)*clamp(1+d/5.5,0,1);
+    if(d<0&&o.dir<0)c.translate(0,-158*(d/5.5)**2);
+    if(o.k===3)boulder(c,R,d,o.side,t,still);
+    if(o.k===4)lift(c,R,d,o.side);
+    if(o.k===-2)pendulum(c,R,d,o.side,still);
+    if(o.k===-3)curtain(c,R,d,t,still);
+    c.restore();
+  }
+  function arch(c,v,x,t,delta){
+    c.save();c.translate(v.x,v.y);c.scale(v.s,v.s);
+    c.globalAlpha=clamp((68-delta)/20,0,1)*clamp(1+delta/6,0,1);
+    const w=v.b/v.s*.9;
+    for(const s of [-1,1]){
+      const dx=w*s;
+      rect(c,dx-15,-232,30,233,2,'#544471',ink,3);
+      rect(c,dx-9,-217,9,209,1,'#bc8e99');
+      for(let i=0;i<4;i++){
+        rect(c,dx-19,-24-i*53,38,9,2,amber,ink,2);
+        gem(c,dx,-43-i*53,8,sand,ink,1.8);
+      }
+      poly(c,[[dx,-215],[dx-s*62,-215],[dx,-149]],'#a97a52',ink,3);
+    }
+    rect(c,-w-24,-241,w*2+48,35,3,'#343560',ink,3);
+    rect(c,-w-30,-246,w*2+60,10,2,amber,ink,2);
+    rect(c,-83,-260,166,65,11,'#303152',amber,4);
+    text(c,x+' m',0,-226,31,sand,900);
+    for(const d of [-1,1])glint(c,d*99,-225,10+sin(t*4)*2,sand);
+    c.restore();
+  }
+  function flag(c,v,x,t,W){
+    const inside=W<550,s=v.s*(inside?Math.min(1,W/345):1);
+    const dx=inside?Math.min(W-10*s,v.x+v.b*1.08):v.x+v.b*.69;
+    c.save();c.translate(dx,v.y);c.scale(inside?-s:s,s);
+    line(c,0,0,0,-100,ink,5);line(c,-1,0,-1,-100,sand,2);
+    gem(c,0,-105,8,amber,ink,1.7);
+    const wave=sin(t*6)*3;
+    poly(c,[[0,-98],[36,-101,66,-92+wave,105,-98+wave],[95,-79+wave],[105,-58+wave],[55,-54+wave,27,-66,0,-58]],'#feda53',ink,2.7);
+    if(inside)c.scale(-1,1);
+    text(c,x+' m',inside?-46:46,-78+wave*.5,x>99999?15:18,ink,900);c.restore();
+  }
+  function speedBar(c,W,T,q){
+    const m=W*.5,y=9+14.5*T,r=Math.min((W-199*T-26)/2,172);
+    const value=Ruins.kmh(q),speed=clamp((q.speed-14)/18,0,1);
+    if(r<13)return;
+    const u=Math.min(T,r/46),w=91*u;
+    rect(c,m-w/2,y-14.5*u,w,29*u,14*u,'#162443eb','#fff8cf9c',1);
+    text(c,value+' km/h',m,y+.8*u,15.8*u,speed>.65?sand:aqua,800);
+    const n=Math.min(9,Math.floor((r-w/2-4)/10));
+    for(const d of [-1,1]){
+      for(let i=0;i<n;i++){
+        const delta=d*(w/2+10+i*10);
+        const color=i<=speed*n?(i>=6?'#ff875d':i>=3?amber:jade):'#28395888';
+        poly(c,[[m+delta-3,y+6],[m+delta+1,y-6],[m+delta+7,y-6],[m+delta+3,y+6]],color,'#182c4677',1);
+      }
+    }
+  }
+  return {mechanism,arch,flag,speedBar};
+})();
+
+
 /* The Sun Gate. World positions share the same projection as the encounter clock.
    Static painted horizons are cached separately from moving water, masonry and actors. */
 const Sanctuary=(()=>{
@@ -4707,9 +5053,28 @@ const Sanctuary=(()=>{
   const palettes=[
     ['#49b8d4','#a7eeda','#fff6bb','#84c8b6','#489e94','#246e70','#124e55','#209b9a','#60e5cd','#baffed','#fdf2ae','#fdf7cd'],
     ['#885ca4','#ff957c','#ffe990','#d57c78','#995677','#673e60','#3a3051','#954b69','#ffac68','#ffe18a','#ffad55','#fff59f'],
-    ['#10194e','#4441a3','#ee93c9','#735baf','#494986','#263666','#142344','#265e90','#4bc8e5','#aefbfc','#8bf6ff','#e5ffff']
+    ['#10194e','#4441a3','#ee93c9','#735baf','#494986','#263666','#142344','#265e90','#4bc8e5','#aefbfc','#8bf6ff','#e5ffff'],
+    ['#559fdd','#ffbbd3','#ffe5ac','#b8a4bf','#987ba3','#5d6893','#385577','#599bac','#84e1e7','#faefec','#fa9ead','#fff6c6']
   ];
-  const stages=['翡翠水庭','暮霞回廊','星海圣殿'];
+  const stages=['翡翠水庭','暮霞回廊','星海圣殿','云上花庭'];
+  function blossom(c,x,y,k,d){
+    c.save();c.translate(x,y);c.scale(d*k,k);
+    for(let j=0;j<4;j++){
+      const tx=27-j*19,ty=-78-j%2*16;
+      path(c,[[0,7],[11,-36,-20,-44,tx,ty]],null,'#48344e',10-j);
+      path(c,[[1,7],[6,-27,-3,-33,tx+27,ty-20]],null,'#6a4860',4);
+    }
+    for(let j=0;j<65;j++){
+      const a=rand(j+88)*tau,rad=Math.sqrt(rand(j+13)),xx=cos(a)*rad*69,yy=sin(a)*rad*36-90;
+      const r=7+rand(j+22)*14;
+      dot(c,xx,yy+3,r,'#ad5383');
+      dot(c,xx-1,yy-3,r*.9,j%2?'#ff8ba4':'#ffc2c5');
+      dot(c,xx+4,yy-r*.53,r*.36,'#fff6e2');
+    }
+    for(let j=0;j<5;j++)rect(c,-46+j*3,-4+j*7,90-j*6,10,2,j%2?'#296a74':'#47888c');
+    rect(c,-48,-8,96,9,3,'#9ac475');
+    c.restore();
+  }
   function leaf(c,x,y,s,a,color){
     c.save();c.translate(x,y);c.rotate(a);
     poly(c,[[0,0],[-.46*s,-s*.52,-.11*s,-s*.89,0,-s],[.16*s,-.74*s,.37*s,-.28*s,0,0]],color);
@@ -4813,6 +5178,7 @@ const Sanctuary=(()=>{
       if(W>425){
         const size=Math.min(1.18,W/710);
         if(hue===0)idol(c,edge-40,164,size,p);
+        if(hue===3)blossom(c,edge-31,136,size*.91,1);
         if(hue===1){
           c.save();c.translate(edge-41,166);c.scale(size,size);
           rect(c,-47,-67,94,68,4,p[6]);
@@ -4838,6 +5204,7 @@ const Sanctuary=(()=>{
           c.restore();
         }
       }
+      if(hue===3&&W<=425)blossom(c,mid-19,120,.6,1);
       for(let i=0;i<14;i++){
         const x=mid-i*14,y=239+i*6+sin(i*3)*13;
         frond(c,x,y,38+rand(i)*46,i);
@@ -4874,9 +5241,11 @@ const Sanctuary=(()=>{
       }
       c.globalAlpha=alpha;c.drawImage(sky[k],-drift+pan,0,wide,300);c.globalAlpha=1;
     }
-    const level=clamp((q.x-214)/48,0,1)+clamp((q.x-454)/48,0,1);
+    const section=Ruins.section;
+    const level=q.endless?(q.sector%4)+clamp((q.x%section-section+52)/52,0,1):
+      clamp((q.x-214)/48,0,1)+clamp((q.x-454)/48,0,1);
     const k=Math.floor(level);
-    paint(k,1);if(level>k)paint(k+1,level-k);
+    paint(k%4,1);if(level>k)paint((k+1)%4,level-k);
     const mid=W*.5+pan;
     for(const d of [-1,1]){
       for(let j=0;j<2;j++){
@@ -4897,16 +5266,25 @@ const Sanctuary=(()=>{
       const f=sin(t*6+i)*4;
       path(c,[[x-7,y-f],[x-3,y-2,x,y+2],[x+3,y-2,x+7,y-f]],null,'#233b50a8',1.4);
     }
-    if(level>.01){
+    if(level>.01&&level<3){
       for(let i=0;i<13;i++){
         const x=mod(rand(i+9)*W+sin(i+t*.35)*10,W),y=mod(rand(i+1)*180-t*(3+rand(i+55)*4),180);
         c.globalAlpha=Math.max(0,1-Math.abs(1-level))*.92;
         glow(c,x,y,15,'#ffe56d8c');rect(c,x-3,y-4,6,8,2,'#ff955a',ivory,.65);
         rect(c,x-1.5,y+2,3,3,1,'#fff7ae');
         if(level>1){
-          c.globalAlpha=(level-1)*(.64+.36*cos(t*3+i));
+          c.globalAlpha=(1-Math.abs(level-2))*(.64+.36*cos(t*3+i));
           glint(c,x,y,2+rand(i)*3,'#bbfaff');
         }
+      }
+      c.globalAlpha=1;
+    }
+    if(level>2){
+      c.globalAlpha=clamp(1-Math.abs(3-level),0,1);
+      for(let i=0;i<26;i++){
+        const x=mod(rand(i+14)*W+t*31+sin(t*2+i)*17,W),y=mod(rand(i+9)*270+t*(17+rand(i)*9),270);
+        c.save();c.translate(x,y);c.rotate(t*2.7+i);
+        oval(c,0,0,2.6+sin(i)*.8,1.55,i%2?'#ffe4ed':'#ff789d');c.restore();
       }
       c.globalAlpha=1;
     }
@@ -5012,7 +5390,6 @@ const Sanctuary=(()=>{
   }
   function obstacle(c,v,o,q,t,front){
     const up=o.dir>0,delta=o.x-q.x;
-    const hot=o===Ruins.peek(q)&&Ruins.eta(q)<=.63;
     const R=v.b/v.s;
     c.save();c.translate(v.x,v.y);c.scale(v.s,v.s);
     if(front)c.globalAlpha*=clamp(1+delta/3.5,0,1)*.5;
@@ -5053,25 +5430,26 @@ const Sanctuary=(()=>{
     c.restore();
   }
   function marker(c,v,o,q,t){
-    const delta=o.x-q.x,up=o.dir===1,hot=Ruins.eta(q)<=.63;
-    if(delta>28||delta<=0)return;
-    if(Ruins.active(q)===o.dir&&Ruins.age(q)+Ruins.eta(q)<=(up?.91:.84))return;
+    const delta=o.x-q.x,up=o.dir===1,hot=Ruins.eta(q)<=Ruins.warning(q);
+    const range=q.endless?Math.max(28,q.speed*1.21):28;
+    if(delta>range||delta<=0||Ruins.matches(q))return;
     const scale=clamp(v.s*1.42,.64,1.08);
     const y=Math.min(138,v.y-(up?80:102)*v.s);
-    c.save();c.globalAlpha=clamp((28-delta)*.4,0,1)*clamp(delta/1.6,0,1);
+    c.save();c.globalAlpha=clamp((range-delta)*.4,0,1)*clamp(delta/1.6,0,1);
     arrow(c,v.x,y+(hot?sin(t*14)*2:0),scale,o.dir,hot);
     c.restore();
   }
   const stone=[
     ['#a49771','#d3be87','#e1c992','#eddb9e','#52594d','#ffdf71'],
     ['#b57965','#d08d71','#d69876','#eba57b','#603e45','#ffd260'],
-    ['#5c6e96','#7284a5','#7986a4','#8f9cbb','#35395b','#52d6d7']
+    ['#5c6e96','#7284a5','#7986a4','#8f9cbb','#35395b','#52d6d7'],
+    ['#bd829a','#e7afad','#f6cac0','#fedeca','#694e65','#fff3aa']
   ];
   function stoneColors(level){
     const k=Math.floor(level);
-    if(level===k)return stone[k];
+    if(level===k)return stone[k%4];
     return stone[k].map((a,i)=>{
-      const b=stone[k+1][i];
+      const b=stone[(k+1)%4][i];
       const rgb=[1,3,5].map(j=>{
         const x=parseInt(a.slice(j,j+2),16),y=parseInt(b.slice(j,j+2),16);
         return Math.round(x+(y-x)*(level-k));
@@ -5085,15 +5463,21 @@ const Sanctuary=(()=>{
       const s=11/(11+z);
       return {x:W*.5+bend*(1-s)**2,y:108+144*s,s,b:span*s};
     };
-    const night=level>1.5;
+    const night=level>1.5&&level<2.52;
     const p=stoneColors(level);
     const tile=(a,b,l,r,fill,stroke,w=1)=>poly(c,[[a.x+l*a.b,a.y],[a.x+r*a.b,a.y],[b.x+r*b.b,b.y],[b.x+l*b.b,b.y]],fill,stroke,w);
-    const final=Ruins.finish-q.x;
+    const final=q.endless?Infinity:Ruins.finish-q.x;
     const portal=project(Math.min(91,final+2.2));
-    gate(c,portal,t,final<20);
+    if(!q.endless)gate(c,portal,t,final<20);
+    else{
+      // An open horizon replaces the closed finish gate.
+      pyramid(c,portal.x,portal.y+6,.83,palettes[Math.round(level)%4]);
+      disc(c,portal.x,portal.y-41,16,t,true);
+    }
     const far=Math.floor((q.x+58)/2),near=Math.floor((q.x-4.5)/2);
     if(final>58)tile(portal,project(56),-1,1,p[1]);
-    const holes=Ruins.course.filter(o=>o.k===2&&o.x>q.x-7&&o.x<q.x+102);
+    const gates=Ruins.gates(q),coins=Ruins.treasure(q);
+    const holes=gates.filter(o=>o.k===2&&o.x>q.x-7&&o.x<q.x+102);
     for(let j=far;j>=near;j--){
       const z=j*2-q.x,b=project(z),a=project(Math.min(z+2,final+2.2));
       if(z>=final+2.2)continue;
@@ -5141,15 +5525,23 @@ const Sanctuary=(()=>{
       const z=j*7-q.x;
       if(z>=-4.3&&z<final+1)items.push({z,n:j});
     }
-    for(const o of Ruins.course)if(o.x>q.x-5.5&&o.x<q.x+47)items.push({z:o.x-q.x,o});
-    for(let i=q.nextCoin;i<Ruins.coins.length;i++){
-      const coin=Ruins.coins[i],z=coin.x-q.x;
+    for(const o of gates)if(o.x>q.x-5.5&&o.x<q.x+47)items.push({z:o.x-q.x,o});
+    if(q.endless){
+      const x=Math.round(q.x/Ruins.section)*Ruins.section;
+      if(x>0&&x-q.x>-6&&x-q.x<68)items.push({z:x-q.x,arch:x});
+      if(q.target>0&&q.target>=q.x&&q.target-q.x<39)items.push({z:q.target-q.x,flag:q.target});
+    }
+    for(let i=q.nextCoin;i<coins.length;i++){
+      const coin=coins[i],z=coin.x-q.x;
       if(z>35)break;
-      items.push({z,coin,i});
+      items.push({z,coin,i:q.endless?coin.x/4:i});
     }
     items.sort((a,b)=>b.z-a.z);
-    for(const {z,n,o,coin,i} of items){
+    for(const {z,n,o,coin,i,arch,flag} of items){
       const v=project(z);
+      if(arch){Relics.arch(c,v,arch,t,z);continue;}
+      if(flag){Relics.flag(c,v,flag,t,W);continue;}
+      if(o&&(o.k>2||o.k<-1)){Relics.mechanism(c,v,o,q,t,still);continue;}
       if(o){if(z>-.015||o.dir<0)obstacle(c,v,o,q,t,false);continue;}
       if(coin){
         const k=v.s*(.8+.2*sin(i*8+t*4)),y=v.y-coin.z*38*v.s+sin(i+t*4)*1.95;
@@ -5349,7 +5741,7 @@ const Sanctuary=(()=>{
     poly(c,[[0,-4],[-9,-14,-14,-2,-7,3],[0,10],[7,3],[14,-2,9,-14,0,-4]],full?'#ff6051':'#526c78',ink,1.6);
     if(full)oval(c,-5,-4,2,1.7,'#ffe6be');c.restore();
   }
-  function overlay(c,W,q,t,still){
+  function overlay(c,W,q,t,still,best){
     const m=W/2,small=W<480,T=clamp(W/320,.73,1.14);
     const phase=q.phase,win=phase==='won',end=Ruins.done(q);
     if(phase==='ready'){
@@ -5363,22 +5755,35 @@ const Sanctuary=(()=>{
         }
         c.restore();
       }
-      title(c,'遗迹跑酷',0,0,f,'#fff2a1');
-      const w=163*T;
+      title(c,q.endless?'无尽跑酷':'遗迹跑酷',0,0,f,q.endless?'#fff6ac':'#fff2a1');
+      const w=(q.endless?199:163)*T;
       rect(c,-w/2,f*.59,w,T*23,T*12,'#143644e3','#fffbd799',1.1);
-      text(c,'穿过太阳门  ·  720 m',0,f*.59+12*T,14.6*T,ivory,800);
+      const tagline=best?'最远 '+best+' m  ·  继续挑战':'随机机关  ·  越跑越快';
+      text(c,q.endless?tagline:'穿过太阳门  ·  720 m',0,f*.59+12*T,14.6*T,ivory,800);
       c.restore();
       return;
     }
     if(phase==='paused'||end){
       c.fillStyle='#11263b6b';c.fillRect(0,0,W,300);
       const f=Math.min(W*.098,34);
-      title(c,win?'太阳门开启！':end?'再试一次！':'暂停',m,83,f,win?'#ffef8c':ivory);
+      const result=q.endless?Math.floor(q.x)+' m':win?'太阳门开启！':'再试一次！';
+      title(c,end?result:'暂停',m,83,f,win||q.endless?'#ffef8c':ivory);
       if(end){
         const ww=Math.min(W-18,348),sf=Math.min(1,ww/320);
         rect(c,m-ww/2,111,ww,76,14,'#092c40eb','#faedbcae',1.6);
-        text(c,Math.floor(q.x)+' m     '+Ruins.score(q)+' 分',m,134,sf*22,ivory,800);
-        text(c,'完美 '+q.perfect+' 次   ·   最高 '+q.record+' 连   ·   金币 '+q.coins,m,166,sf*14,'#9afde4',700);
+        if(q.endless){
+          text(c,(q.training?'慢速':'标准')+'最远 '+best+' m    '+Ruins.score(q)+' 分',m,132,sf*17,ivory,800);
+        }else text(c,Math.floor(q.x)+' m     '+Ruins.score(q)+' 分',m,134,sf*22,ivory,800);
+        const detail=q.endless?'极速 '+q.topSpeed+' km/h':'金币 '+q.coins;
+        text(c,'完美 '+q.perfect+' 次   ·   最高 '+q.record+' 连   ·   '+detail,m,166,sf*14,'#9afde4',700);
+        if(q.endless&&q.index){
+          const miss=Ruins.peek(q,-1),up=miss.dir>0;
+          const hint=miss.name+'  ·  '+(up?'↑ 上滚跳过':'↓ 下滚滑过');
+          c.save();c.translate(m,272);c.scale(T,T);
+          rect(c,-97,-15,194,30,15,'#11263be6','#fff7ce91',1.3);
+          text(c,hint,0,.6,16,up?'#ffe985':mint,800);
+          c.restore();
+        }
         if(q.best){
           rect(c,m-63,17,126,27,13,'#ffde6d',ink,2);
           text(c,'个人新纪录',m,31,15,ink,800);
@@ -5400,18 +5805,26 @@ const Sanctuary=(()=>{
     }
     c.restore();
     const r=Math.min((W-204*T-16)/2,172);
-    if(r>12){
+    if(q.endless)Relics.speedBar(c,W,T,q);
+    else if(r>12){
       line(c,m-r,9+14*T,m+r,9+14*T,'#122e40d4',7);
       line(c,m-r,9+14*T,m-r+r*2*q.x/720,9+14*T,gold,4);
       for(let j=1;j<=3;j++)diamond(c,m-r+2*r*j/3,9+14*T,4,j*240<=q.x?gold:ivory,ink,1.3);
     }
     const mark=q.mark,age=mark?q.clock-mark.at:10;
-    if(age<.74&&Ruins.eta(q)>.61){
+    if(q.endless&&Ruins.eta(q)<=Ruins.warning(q)&&!Ruins.matches(q)){
+      const dir=Ruins.peek(q).dir;
+      title(c,dir>0?'起跳！':'滑铲！',m,61,small?22:25,dir>0?'#ffe474':mint);
+    }else if(q.endless&&q.clock-q.brokenAt<1.1&&Ruins.eta(q)>.72){
+      title(c,'超越纪录！',m,62,small?20:24,'#ffea79');
+    }else if(q.endless&&q.x%Ruins.section<q.speed*.78&&Ruins.eta(q)>.62){
+      title(c,(q.sector?q.sector*Ruins.section+' m  ·  ':'')+stages[q.sector%4],m,62,small?16:20);
+    }else if(age<.74&&Ruins.eta(q)>.61){
       const f=Math.min(25,W*.071)*(still?1:1+.12*sin(clamp(age*7,0,1)*Math.PI));
       title(c,mark.word,m,69-(still?0:age*13),f,mark.type==='hit'?'#ffb392':'#fff294');
-    }else if(q.x%240<21){
+    }else if(!q.endless&&q.x%240<21){
       title(c,stages[Math.floor(q.x/240)],m,62,small?17:20);
-    }else if(Ruins.eta(q)<.63&&Ruins.active(q)!==Ruins.peek(q)?.dir){
+    }else if(!q.endless&&Ruins.eta(q)<.63&&Ruins.active(q)!==Ruins.peek(q)?.dir){
       const dir=Ruins.peek(q).dir;
       title(c,dir>0?'起跳！':'滑铲！',m,61,small?22:25,dir>0?'#ffe474':mint);
     }
@@ -5432,12 +5845,12 @@ const Sanctuary=(()=>{
     const ready=q.phase==='ready',unit=Math.min(W/280,1);
     const hop=victory&&!still&&elapsed<.47?Math.sin(elapsed/.47*Math.PI)*19:0;
     runner(c,W/2,ready?265:victory?277-hop:252,(ready?1.35:.91)*unit,q,t,still);
-    const recent=Ruins.course[q.index-1];
+    const recent=Ruins.peek(q,-1);
     if(recent&&recent.x<q.x&&recent.x>q.x-3.45&&recent.dir>0&&recent.k===1)
       obstacle(c,project(recent.x-q.x),recent,q,t,true);
     sparks(c,W,q,t,still);
     if(!still&&Ruins.live(q)){
-      const intensity=clamp((q.speed-13)/6,0,1);
+      const intensity=clamp((q.speed-13)/(q.endless?16:6),0,1);
       for(let i=0;i<12;i++){
         const a=mod(t*(.9+intensity)+i*.247,1),d=i%2?1:-1;
         const x=W*.5+d*W*(.32+a*.22),y=113+(i%6)*23+a*45;
@@ -5447,7 +5860,7 @@ const Sanctuary=(()=>{
       c.globalAlpha=1;
     }
     c.restore();
-    overlay(c,W,q,t,still);c.restore();
+    overlay(c,W,q,t,still,v.best||0);c.restore();
   }
   return {draw};
 })();
@@ -5460,7 +5873,7 @@ const Sanctuary=(()=>{
   const s=Roll.newGame(),wheel=Roll.createWheel(),drum=Feel.drum();
   const media=window.matchMedia('(prefers-reduced-motion: reduce)');
   const storage='roll-normal-v1';
-  const prefs={device:'auto',speed:1,reverse:false,reduce:media.matches,shake:true,volume:45};
+  const prefs={device:'auto',speed:1,reverse:false,reduce:media.matches,shake:true,volume:45,slowRuins:false,slowEndless:false};
   const game=$('game'),tire=$('wheel'),panel=$('panel'),audio=$('audio');
   const contexts={};
   const help={
@@ -5470,13 +5883,13 @@ const Sanctuary=(()=>{
     fish:['钓鱼','下滚放钩，咬钩后上滚收线。张力变红时先下滚放松一格，鱼会退一点。停下来鱼也会等你。钓上来后继续下滚，去找下一种鱼。'],
     weave:['织布机','上滚和下滚会往相反方向织。换向会织出一枚小花纹，试试上三格、下两格。点配色名换线，点下载保存最近 48 行的织纹。'],
     flight:['云间信使','向上轻滚一下就能起飞，松手会下落。再上滚抬升，想快点下降就下滚。每穿过一座浮岛得 1 分，飞过中间还能摘星。点速度可以放慢，按 P 暂停或继续。触屏也可以轻点画面抬升。'],
-    ruins:['遗迹跑酷','向上滚一下出发。看到石栏或断桥就上滚跳跃，遇到低门向下滚滑铲。等箭头亮起再动手，连续完美通过三道机关可召唤金羽，抵消一次失误。穿过 720 米的空中石道，开启太阳门。点“标准”可放慢，触屏轻点跳跃、下滑滑铲。按 P 暂停，按 M 切换声音。'],
+    ruins:['遗迹跑酷','向上滚一下出发。看到石栏或断桥就上滚跳跃，遇到低门向下滚滑铲。等箭头亮起再动手，连续完美通过三道机关可召唤金羽，抵消一次失误。闯关跑到 720 米就赢了。点“无尽”或按 E 切到随机路线。点“标准”可放慢，触屏轻点跳跃、下滑滑铲。按 P 暂停，按 M 切换声音。'],
     snow:['雪崩追逐','上滚起跳，快速连滚跳得更高。腾空后再上滚做空翻。落点变金色时下滚，贴坡加速。连续完美贴坡 3 次就能冲碎障碍。在地面下滚压身加速。跳上冰桥或直行穿冰洞，接住企鹅能抵消一次摔倒，抓住飞鹰能滑翔。逃到 1,200 米外的木屋就赢了。轻点画面也能起跳。按 P 暂停，按 M 切换声音。'],
     quest:['浮岛火球战','上滚 5 格发射。红球飞来时下滚可以格挡，等提示变黄再下滚就能弹反。连续弹反 3 次点亮三枚火焰，下一发自动变成三倍伤害的巨大火球。普通格挡或受伤会中断连击，已获得的巨大火球能带到下一关。第一关红球会等你。点“标准”可放慢，按 P 暂停，按 M 切换声音。']
   };
   const anim={time:-10000,rolled:-10000,until:0,last:null,fromDepth:0,beat:-Infinity,wake:-Infinity,celebrate:-Infinity,prize:null};
   let raf=0,unroll=null,drag=null,hold=null,holding=0,announceTimer=0,tipTimer=0,tip='',replay=null,undo=null;
-  let directive='',saveBusy=false;
+  let directive='',saveBusy=false,otherRun=null;
   let flightAt=null,duelAt=null,snowAt=null,ruinAt=null,gestureAt=-Infinity,gestureDir=0;
   const now=()=>performance.now();
   function load(){
@@ -5488,7 +5901,9 @@ const Sanctuary=(()=>{
       s.flight.gentle=p.gentle===true;
       s.quest.gentle=p.slowDuel===true;
       s.snow.gentle=p.slowSnow===true;
-      s.ruins.gentle=p.slowRuins===true;
+      prefs.slowRuins=p.slowRuins===true;
+      prefs.slowEndless=p.slowEndless===true;
+      s.ruins.gentle=prefs.slowRuins;
       for(const key of Object.keys(s.records)){
         const value=data.records?.[key];
         if(Number.isSafeInteger(value)&&value>=0)s.records[key]=value;
@@ -5508,7 +5923,7 @@ const Sanctuary=(()=>{
     }catch{}
   }
   function store(){
-    const options={...prefs,plain:s.free.plain,gentle:s.flight.gentle,slowDuel:s.quest.gentle,slowSnow:s.snow.gentle,slowRuins:s.ruins.gentle};
+    const options={...prefs,plain:s.free.plain,gentle:s.flight.gentle,slowDuel:s.quest.gentle,slowSnow:s.snow.gentle};
     try{localStorage.setItem(storage,JSON.stringify({prefs:options,album:s.album,records:s.records}));return true;}catch{return false;}
   }
   const locked=()=>$('settings').open||$('album').open;
@@ -5529,12 +5944,13 @@ const Sanctuary=(()=>{
     }
     el.disabled=disabled;
   }
+  const meterText=value=>value>99999?Math.floor(value/1000)+'k':value;
   function meter(el,ic,label,value){
     if(!ic){el.hidden=true;return;}
     el.hidden=false;
     symbol(el.children[0],ic);
     write(el.children[1],label);
-    write(el.children[2],value>99999?Math.floor(value/1000)+'k':value);
+    write(el.children[2],meterText(value));
     el.setAttribute('aria-label',label+' '+value);
   }
   function status(word='',phase=''){
@@ -5662,12 +6078,17 @@ const Sanctuary=(()=>{
       const q=s.ruins,[line,ic,cue]=Ruins.hint(q);
       const verb={ready:'出发',run:'暂停',paused:'继续',won:'重玩',lost:'重玩'}[q.phase];
       meter1('ruins','里程',Math.floor(q.x));meter2('star','得分',Ruins.score(q));save();
-      status((q.phase==='ready'||Ruins.done(q))&&s.records.ruins?'最佳 '+s.records.ruins:'','ok');
+      const best=s.records[runKey(q)];
+      const record=q.endless?'最远 '+meterText(best)+' m':'最佳 '+best;
+      status((q.phase==='ready'||Ruins.done(q))&&best?record:'','ok');
+      $('journey').setAttribute('aria-pressed',String(!q.endless));
+      $('endless').setAttribute('aria-pressed',String(q.endless));
+      panel.dataset.route=q.endless?'endless':'journey';
       alt('speed',q.gentle?'切到标准速度':'切到慢速',q.gentle?'慢速':'标准');
       $('alt').setAttribute('aria-pressed',String(q.gentle));
       extra(Ruins.live(q)?'pause':'play',verb+'（P）',verb);
       panel.dataset.cue=cue;
-      return prompt(line,ic,Ruins.done(q)?'得分 '+Ruins.score(q)+'。':'剩余体力 '+q.heart+'。');
+      return prompt(line,ic,(q.endless?'无尽。':'闯关。')+(Ruins.done(q)?'跑了 '+Math.floor(q.x)+' 米，得分 '+Ruins.score(q)+'。':'剩余体力 '+q.heart+'。'));
     }
     if(s.mode==='snow'){
       const q=s.snow,live=Snow.live(q),[line,ic,style]=Snow.hint(q);
@@ -5740,7 +6161,10 @@ const Sanctuary=(()=>{
     if(s.mode==='weave') Art.weave(c,w,h,s.weave,v);
     if(s.mode==='flight') CloudRoute.draw(c,w,h,s.flight,v);
     if(s.mode==='quest') LanternTrip.draw(c,w,h,s.quest,v);
-    if(s.mode==='ruins') Sanctuary.draw(c,w,h,s.ruins,v);
+    if(s.mode==='ruins'){
+      v.best=s.records[runKey(s.ruins)];
+      Sanctuary.draw(c,w,h,s.ruins,v);
+    }
     if(s.mode==='snow') Powder.draw(c,w,h,s.snow,v);
     c.restore();
     const turn=drum.sample(time,prefs.reduce);
@@ -5826,30 +6250,46 @@ const Sanctuary=(()=>{
       Snow.resume(s.snow);snowAt=now();update();request();
     }else tick(1);
   }
+  function runKey(q){
+    if(!q.endless)return 'ruins';
+    return (q.phase==='ready'?q.gentle:q.training)?'endlessSlow':'endless';
+  }
+  function keepDistance(q){
+    const key=runKey(q),n=Math.floor(q.x);
+    if(q.endless&&n>s.records[key]){
+      s.records[key]=n;store();
+    }
+  }
   const running=()=>s.mode==='ruins'&&(Ruins.ticking(s.ruins)||(s.ruins.phase==='ready'&&!prefs.reduce&&!locked()));
   function advanceRuins(time){
     const q=s.ruins;
     if(s.mode!=='ruins'||!Ruins.ticking(q))return;
-    const dt=time-(ruinAt??time);
+    if(ruinAt==null){ruinAt=time;return;}
+    const dt=time-ruinAt;
     if(dt<=0)return;
     ruinAt=time;
     const before=Ruins.live(q),metres=Math.floor(q.x),old=Ruins.score(q);
     const events=Ruins.advance(q,Math.min(dt,175));
     if(before&&Ruins.done(q)){
       endPress();wheel.clear();gestureAt=-Infinity;
-      q.best=Ruins.score(q)>s.records.ruins;
-      if(q.best){s.records.ruins=Ruins.score(q);store();}
-    }
+      if(q.endless){
+        q.best=Math.floor(q.x)>q.target;
+        keepDistance(q);
+      }else{
+        q.best=Ruins.score(q)>s.records.ruins;
+        if(q.best){s.records.ruins=Ruins.score(q);store();}
+      }
+    }else if(q.endless&&Math.floor(q.x/50)>Math.floor(metres/50))keepDistance(q);
     for(const e of events)AudioToy.step(e,s);
     if(events.some(e=>e.kind!=='foot'&&e.kind!=='coin')||(!tip&&Ruins.hint(q)[0]!==$('message').textContent))update();
     else{
-      if(Math.floor(q.x)!==metres)write($('meterA').children[2],Math.floor(q.x));
-      if(Ruins.score(q)!==old)write($('meterB').children[2],Ruins.score(q));
+      if(Math.floor(q.x)!==metres)write($('meterA').children[2],meterText(Math.floor(q.x)));
+      if(Ruins.score(q)!==old)write($('meterB').children[2],meterText(Ruins.score(q)));
     }
   }
   function pauseRuins(){
     if(s.mode!=='ruins'||!Ruins.pause(s.ruins))return;
-    ruinAt=null;endPress();wheel.clear();AudioToy.stop();update();request();
+    keepDistance(s.ruins);ruinAt=null;endPress();wheel.clear();AudioToy.stop();update();request();
   }
   function toggleRuins(){if(Ruins.live(s.ruins))pauseRuins();else tick(1);}
   function toggleGame(){
@@ -5913,8 +6353,10 @@ const Sanctuary=(()=>{
       duelAt=t;
     }
     anim.fromDepth=s.fish.depth;
+    const starting=s.mode==='ruins'&&s.ruins.endless&&(s.ruins.phase==='ready'||Ruins.done(s.ruins));
     const e=Roll.step(s,d,t,count);
     if(!e)return;
+    if(starting)s.ruins.target=s.records[runKey(s.ruins)];
     tip='';undo=null;
     if(s.mode==='flight')flightAt=t;
     anim.time=t;anim.last=e;
@@ -5964,11 +6406,17 @@ const Sanctuary=(()=>{
     arrows.forEach(b=>b.classList.remove('active'));
     AudioToy.stop();
   }
-  function select(mode){
-    if(!Roll.modes.includes(mode)||mode===s.mode)return;
+  function select(mode,endless=s.ruins.endless){
+    const swap=mode==='ruins'&&s.ruins.endless!==endless;
+    if(!Roll.modes.includes(mode)||(mode===s.mode&&!swap))return;
     clearMotion();undo=null;s.mode=mode;s.music.lastTime=null;
+    if(swap){
+      const prev=s.ruins;
+      s.ruins=otherRun||Ruins.fresh(endless);otherRun=prev;
+      s.ruins.gentle=endless?prefs.slowEndless:prefs.slowRuins;
+    }
     if(location.protocol==='https:'||location.protocol==='http:'){
-      const link=mode==='free'?'':'#'+(mode==='quest'?'fireball':mode);
+      const link=mode==='free'?'':'#'+(mode==='quest'?'fireball':mode==='ruins'&&endless?'endless':mode);
       try{history.replaceState(null,'',location.pathname+location.search+link);}catch{}
     }
     panel.dataset.mode=mode;
@@ -6000,7 +6448,9 @@ const Sanctuary=(()=>{
   function showSettings(){
     endPress();wheel.clear();stopReplay();pauseGames();
     $('quakeRow').hidden=!['quest','ruins'].includes(s.mode);
-    $('manual').innerHTML='<strong>'+icon(s.mode)+help[s.mode][0]+'</strong><p>'+help[s.mode][1]+'</p>';
+    const [name,detail]=s.mode==='ruins'&&s.ruins.endless?['遗迹跑酷 · 无尽',
+      '越跑越快，每 250 米换景。黄箭头亮起就上滚，跳过石栏、断桥、滚石和升降台。青箭头亮起就下滚，滑过低门、摆钟和光幕。连续完美 3 次，金羽能帮你挡一次失误。体力用完后上滚换条路，下滚重跑原路。标准和慢速分开记录最远距离，途中用过慢速就算慢速成绩。按 E 切换闯关，P 暂停。']:help[s.mode];
+    $('manual').innerHTML='<strong>'+icon(s.mode)+name+'</strong><p>'+detail+'</p>';
     $('settings').showModal();$('settings').scrollTop=0;
   }
   function showBook(){
@@ -6025,7 +6475,15 @@ const Sanctuary=(()=>{
       case 'free': s.free.plain=!s.free.plain;store();break;
       case 'flight': s.flight.gentle=!s.flight.gentle;store();break;
       case 'quest': s.quest.gentle=!s.quest.gentle;store();break;
-      case 'ruins': s.ruins.gentle=!s.ruins.gentle;store();break;
+      case 'ruins':{
+        const q=s.ruins;
+        q.gentle=!q.gentle;prefs[q.endless?'slowEndless':'slowRuins']=q.gentle;
+        if(q.endless&&q.gentle&&!q.training&&(Ruins.live(q)||q.phase==='paused')){
+          keepDistance(q);
+          q.training=true;q.target=s.records.endlessSlow;q.best=q.target>0&&Math.floor(q.x)>q.target;q.brokenAt=-4;
+        }
+        store();break;
+      }
       case 'snow': s.snow.gentle=!s.snow.gentle;store();break;
       case 'music': stopReplay();s.music.voice=(s.music.voice+1)%Roll.instruments.length;AudioToy.step({kind:'note',note:6},s);break;
       case 'fish': showBook();return;
@@ -6069,6 +6527,8 @@ const Sanctuary=(()=>{
     for(const kind of ['pointerdown','pointerup','keydown','click']){
       window.addEventListener(kind,AudioToy.unlock,{capture:true,passive:true});
     }
+    $('journey').addEventListener('click',()=>select('ruins',false));
+    $('endless').addEventListener('click',()=>select('ruins',true));
     modes.forEach((btn,index)=>{
       btn.title=help[btn.dataset.mode][0]+'（'+(index+1)+'）';
       btn.setAttribute('aria-keyshortcuts',String(index+1));
@@ -6163,6 +6623,7 @@ const Sanctuary=(()=>{
       if(e.repeat)return;
       if(/^[1-9]$/.test(key)){e.preventDefault();select(Roll.modes[Number(key)-1]);}
       if(key==='m'){e.preventDefault();toggleAudio();}
+      if(key==='e'&&s.mode==='ruins'){e.preventDefault();select('ruins',!s.ruins.endless);}
       if(key==='r'){e.preventDefault();restart();}
       if(key==='f'){e.preventDefault();fullscreen();}
       if(key==='h'||key==='?'){e.preventDefault();showSettings();}
@@ -6174,6 +6635,7 @@ const Sanctuary=(()=>{
     for(const id of ['pointerup','pointercancel'])window.addEventListener(id,endPress);
     const pause=()=>{endPress();pauseGames();stopReplay();AudioToy.stop();wheel.clear();};
     window.addEventListener('blur',pause);
+    window.addEventListener('pagehide',pause);
     document.addEventListener('visibilitychange',()=>document.hidden?pause():request());
     audio.addEventListener('click',toggleAudio);
     $('help').addEventListener('click',showSettings);
@@ -6208,7 +6670,8 @@ const Sanctuary=(()=>{
   }
   function route(){
     const part=location.hash.slice(1);
-    select(part==='fireball'?'quest':part||'free');
+    if(part==='endless'||part==='ruins')select('ruins',part==='endless');
+    else select(part==='fireball'?'quest':part||'free');
   }
   load();bind();update();size();route();
   window.addEventListener('hashchange',route);
