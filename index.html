@@ -150,6 +150,7 @@ h1{font-size:clamp(24px,3.16cqw,39px);letter-spacing:.028em;font-weight:900;line
 #panel:is([data-mode=fish],[data-mode=flight],[data-mode=quest],[data-mode=snow]) .prompt {padding-top:.9cqw;padding-bottom:.95cqw}
 #panel[data-mode=quest] {background:#fff9ed}
 #panel[data-mode=quest] #badge{color:#775032}
+#panel:is([data-mode=quest],[data-mode=snow]) :is(.mini,.tools){flex-shrink:0;white-space:nowrap}
 #panel:is([data-mode=quest],[data-mode=flight],[data-mode=snow]) #alt[aria-pressed=true]{background:#d3f6e6;border-color:#4ba18b}
 #panel[data-mode=quest] .prompt{transition:background-color .12s,color .12s}
 #panel[data-mode=quest][data-cue=fire] #promptIcon{color:#d65313}
@@ -207,6 +208,7 @@ nav {gap:.76cqw;display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) minma
 .mode[data-mode=snow] .icon{color:#21768d}
 .shortName,#chain{display:none}
 #panel[data-mode=snow]{background:#f4fcff}
+#panel[data-mode=snow] #stats{gap:1.65cqw}
 #panel[data-mode=snow] .panelHead{padding-top:1.08cqw;padding-bottom:.94cqw}
 #panel[data-mode=snow] #meterA b::after{content:"m";font-size:.63em;margin-left:.1em}
 #panel[data-mode=snow] #meterB .meterIcon{color:#88530a}
@@ -244,28 +246,30 @@ nav {gap:.76cqw;display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) minma
   .shortName{display:inline}
   nav{grid-template-columns:repeat(8,minmax(0,1fr))}
 }
-@container(max-width:730px){
-  #chainLabel{display:none}
+@container(max-width:810px){
+  #chainLabel,#comboLabel{display:none}
   #panel[data-mode=snow] #chain{gap:.09em}
+}
+@container(max-width:640px){
+  #panel:is([data-mode=quest],[data-mode=snow]) .meterName{display:none}
+  #panel:is([data-mode=quest],[data-mode=snow]) #stats{gap:7px}
 }
 @container(max-width:560px){
   #panel[data-mode=snow] .prompt{min-height:46px}
   #panel[data-mode=snow] .panelHead{padding-top:8px;padding-bottom:7px}
   #chain .icon{width:1.15em;height:1.15em}
 }
-@container(max-width:410px){
+@container(max-width:425px){
   #panel[data-mode=snow] #stats{gap:5px}
   #panel[data-mode=snow] .meter b{font-size:15px}
   #panel[data-mode=snow] #chain{gap:0}
+  #panel[data-mode=snow] .tools{gap:1px}
+  #panel[data-mode=snow] .mini:not(#restart){padding-inline:4px}
   #chain .icon{width:1em;height:1em}
 }
 @container(max-width:365px){
   #panel[data-mode=snow] #chain{display:none}
   #panel[data-mode=snow] .prompt{font-size:12px;gap:2px;padding-inline:3px;min-height:44px}
-}
-@container(max-width:640px){
-  #panel[data-mode=snow] .meterName{display:none}
-  #panel[data-mode=snow] #stats{gap:7px}
 }
 @container(max-width:327px){
   #panel[data-mode=snow] #meterB{display:none}
@@ -361,7 +365,6 @@ input[type=range]{cursor:pointer;width:48%;margin:0}
   .controls{margin-top:20px}
 }
 @container(max-width:730px){
-  #comboLabel{display:none}
   #panel[data-mode=quest] #combo{padding:.28em .49em}
   .console{--side:14%;--stroke:2.5px;padding:20px 3cqw 25px;border-radius:28px}
   header{margin-bottom:18px}
@@ -439,9 +442,11 @@ input[type=range]{cursor:pointer;width:48%;margin:0}
   #panel[data-mode=free] #alt .icon{display:none}
   #panel[data-mode=free] #alt .opt{display:inline}
 }
-@container(max-width:380px) {
+@container(max-width:425px) {
   #panel[data-mode=quest] #combo{padding:.25em .29em;gap:0}
   #combo .icon{width:1.08em;height:1.18em}
+}
+@container(max-width:380px) {
   .console{padding-inline:10px;--side:44px}
   .playfield{gap:7px}
   .frame{padding:4px;border-radius:16px}
@@ -519,10 +524,12 @@ input[type=range]{cursor:pointer;width:48%;margin:0}
   .controls{margin-top:8px}
   .mode{height:33px}
 }
-@media(max-width:355px) {
+@container(max-width:335px) {
   #panel[data-mode=quest] #meterB{display:none}
   #panel[data-mode=quest] #combo{border:none;background:transparent;box-shadow:none;padding:0}
   #combo .icon{width:.91em;height:1.11em}
+}
+@media(max-width:355px) {
   #zoom{display:none}
   .panelHead #badge::before{display:none}
   .panelHead #badge{font-size:11px}
@@ -4324,7 +4331,7 @@ const Powder=(()=>{
     rect(c,bx,y,bw,barH,barH/2,Snow.turbo(q)?'#044f66ed':'#112e57dc','#e0f8ff99',1);
     text(c,Math.round(q.v*3.6)+' km/h',bx+bw*.5,y+barH*.54,S,Snow.turbo(q)?'#8bffe7':white,800);
     const x0=left+aw+pad,x1=bx-pad,mid=y+barH*.5;
-    if(x1-x0>51){
+    if(w>=270&&x1-x0>51){
       const x=x0+(x1-x0)*q.x/Snow.finish;
       line(c,x0,mid,x1,mid,'#1a467a87',6);
       line(c,x0,mid,x1,mid,'#e4f9ffbb',2.4);
@@ -4337,10 +4344,10 @@ const Powder=(()=>{
       dot(c,x,py,barH*.54,'#d9faffcf',navy,1.15);
       Boarder.penguin(c,x,py+barH*.406,barH*.91,t,0,false);
     }
-    if(w<244){
+    if(w<270){
       for(let i=0;i<3;i++){
-        const x=w*.47+11*i;
-        dot(c,x,y+barH*.55,4.3,i<q.streak%3||Snow.turbo(q)?'#ffc94d':'#bdd3e4',navy,1.4);
+        const x=(x0+x1)*.5+(i-1)*13;
+        dot(c,x,mid,4.3,i<q.streak%3||Snow.turbo(q)?'#ffc94d':'#d0ebff',navy,1.4);
       }
     }
     const mark=q.lastMark;
@@ -4688,13 +4695,14 @@ const Powder=(()=>{
       const q=s.snow,live=Snow.live(q),[line,ic,style]=Snow.hint(q);
       const verb={ready:'出发',run:'暂停',paused:'继续',won:'重玩',lost:'重玩'}[q.phase];
       meter1('snow','里程',Math.floor(q.x));meter2('star','得分',Snow.score(q));
-      status(s.records.snow?'最佳 '+s.records.snow:'','ok');save();
+      status((q.phase==='ready'||Snow.done(q))&&s.records.snow?'最佳 '+s.records.snow:'','ok');save();
       alt('speed',q.gentle?'切到标准速度':'切到慢速',q.gentle?'慢速':'标准');
       $('alt').setAttribute('aria-pressed',String(q.gentle));
       extra(live?'pause':'play',verb+'（P）',verb);
       const rush=Snow.turbo(q),lit=rush?3:q.streak%3;
       panel.dataset.cue=style;panel.dataset.rush=rush?'yes':'no';
       const chain=$('chain');
+      chain.hidden=Snow.done(q);
       chain.dataset.count=q.streak;
       write($('chainLabel'),rush?'冲刺':q.streak?'贴坡 ×'+q.streak:'贴坡');
       for(let i=0;i<3;i++)chain.children[i+1].classList.toggle('lit',i<lit);
