@@ -1899,13 +1899,13 @@ const Mine=(()=>{
       if(!active)q.shield=false;
       q.smash=q.clock;q.smashed++;q.bonus+=active?260:0;
       o.result=active?'smash':'save';
-      mark(q,active?'撞碎！ +260':'护盾救场！','gold');
+      mark(q,active?(o.kind===3?'接轨！ +260':'撞碎！ +260'):'护盾救场！','gold');
     }else{
       o.result='hit';q.hit=q.clock;q.heart--;q.charge=0;
       mark(q,o.name+'！走'+nameOf(o.dir),'hit');
       if(!q.heart)q.failed={name:o.name,dir:o.dir};
     }
-    events.push({kind:o.result});
+    events.push({kind:o.result,bridge:o.kind===3});
   }
   function wave(q,o,events){
     if(!o.dir){
@@ -1993,7 +1993,7 @@ const Mine=(()=>{
         return [q.power?'冲刺中，蓝晶自动吸取':'留在'+nameOf(o.dir)+'，收齐这串蓝晶','crystal',q.power?'rush':'safe'];
       }
       const d=q.power?-o.dir:o.dir;
-      if(q.power)return [nameOf(d)+'撞开'+o.name+'，得 260 分',d>0?'up':'down',d>0?'smashUp':'smashDown'];
+      if(q.power)return [nameOf(d)+(o.kind===3?'过金桥':'撞开'+o.name)+'，得 260 分',d>0?'up':'down',d>0?'smashUp':'smashDown'];
       if(q.to===d)return ['保持'+nameOf(d)+'，收集蓝晶','crystal','safe'];
       return [d>0?'上滚换轨，避开'+o.name:'下滚换轨，避开'+o.name,d>0?'up':'down',d>0?'up':'down'];
     }
@@ -2413,6 +2413,10 @@ const AudioToy = (() => {
         [370,554,740,1109,1480].forEach((f,i)=>bell(f,.128,.062*i));
         tone(165,.71,.19,0,.28,'triangle');rush(t,160,3610,.79,.21,.115);break;
       case 'save':case 'smash':
+        if(e.bridge){
+          [554,740,1109,1480].forEach((f,i)=>bell(f,.142,.052*i));
+          rush(t,330,3030,.46,.14);break;
+        }
         tone(72,.39,.26,0,2.9);rush(t,3200,140,.51,.26);
         [831,1109,1480].forEach((f,i)=>bell(f,.109,.044+.064*i));break;
       case 'hit':tone(63,.48,.25,0,3.2);tone(125,.24,.1,.032,1.83,'triangle');rush(t,1240,128,.5,.28);break;
@@ -6682,9 +6686,9 @@ const Tram=(()=>{
       for(const xx of [-39,39]){
         rect(c,xx-4,-29,8,31,2,'#ffa52d',ink,2);
         striped(c,xx-9,-25,18,9);
-        dot(c,xx,-31,5,red,ink,2);glow(c,xx,-31,14,'#ff4347cb');
+        dot(c,xx,-31,5,powered?gold:red,ink,2);glow(c,xx,-31,14,powered?'#ffd244cb':'#ff4347cb');
       }
-      path(c,[[-37,-21],[0,-5,37,-21]],null,'#ff8341',2.5);
+      if(!powered)path(c,[[-37,-21],[0,-5,37,-21]],null,'#ff8341',2.5);
       sign=-43;
     }else if(o.kind===4){
       const drop=still?0:Math.min(1,Math.abs(o.x-q.x)/15);
@@ -6840,6 +6844,38 @@ const Railway=(()=>{
       path(c,pts,null,band,4*z);
     }
   }
+  // Build the bridge from the same world-space edges used to cut the gap.
+  // It stays under the rear wheels after the last powered encounter.
+  function crossing(c,L,o,active){
+    if(o.kind!==3)return;
+    const {q,z,u,px,t,still}=L;
+    const saved=o.result==='save',passed=o.result==='smash';
+    if(!active&&!saved&&!passed)return;
+    const d=-o.dir,span=37*z/u;
+    const filled=saved||passed||still?1:clamp((1.35-(o.x-q.x)/q.v)/.64,0,1);
+    if(!filled)return;
+    const lo=o.x-span,hi=lo+span*2*filled;
+    const color=saved?mint:gold;
+    c.save();
+    if(saved||passed)c.globalAlpha=clamp(1.7-(q.clock-o.at)*2.1,0,1);
+    const strip=[];
+    for(let j=0;j<=14;j++){
+      const a=lo+(hi-lo)*j/14;
+      strip.push([px(a),rail(a,d)+2*z]);
+    }
+    path(c,strip,null,saved?'#4ffef775':'#ffb4378a',19*z);
+    path(c,strip,null,ink,12*z);
+    path(c,strip,null,color,8*z);
+    path(c,strip,null,paper,3.4*z);
+    for(let j=0;j<9*filled;j++){
+      const a=lo+(j+.4)*2*span/9,x=px(a),y=rail(a,d);
+      line(c,x,y+4*z,x-2*z,y+13*z,color,3*z);
+      const b=(j*.413+t*1.55)%1;
+      glint(c,x,y-(3+19*b)*z,(1-b)*5*z,paper);
+    }
+    if(filled<1)glint(c,px(hi),rail(hi,d),10*z,paper);
+    c.restore();
+  }
   function placard(c,x,y,s,dir,t,power){
     c.save();c.translate(x,y);c.scale(s,s);
     const color=power?gold:dir>0?'#ffda53':mint;
@@ -6877,6 +6913,11 @@ const Railway=(()=>{
       rect(c,-72,37,144,13,2,'#884533',ink,2.6);
       line(c,-68,40,68,40,'#f8ad63',2);
       c.scale(1,Math.min(1,z+.15));
+      // The passing station can briefly sit underneath a reward announcement.
+      if(Mine.live(q)&&q.mark){
+        const fade=clamp((.91-(q.clock-q.mark.at))/.15,0,1);
+        c.globalAlpha*=1-fade*clamp((126*z-Math.abs(x-W/2))/(28*z),0,1);
+      }
       plank(c,0,59,103,29);
       text(c,finish?'云顶车站':a?a+' m':'始发站',0,59,15,paper,800);
       c.restore();
@@ -6911,6 +6952,7 @@ const Railway=(()=>{
       // Reserve a band above the far rail for the HUD. Keep track gaps and
       // their side posts at the same scale as the missing span.
       const size=o.dir<0&&o.kind!==3?Math.min(z,(y-66)/93):z;
+      crossing(c,L,o,boost);
       Tram.hazard(c,x,y,size,o,q,t,still,boost);
       for(let j=o.checked;j<3;j++){
         const a=o.x+(j-1)*Mine.spread;
@@ -6993,7 +7035,7 @@ const Railway=(()=>{
       const dy=rail(o.x,d)-37*z,v=age/.68;
       const hit=o.result==='hit',reward=!o.dir;
       c.save();c.translate(dx+(reward?0:25*z),dy);c.scale(z,z);c.globalAlpha=1-v;
-      if(!reward&&v<.47){
+      if(!reward&&(hit||o.kind!==3)&&v<.47){
         const r=22+v*153;
         const pts=[];
         for(let i=0;i<28;i++){
@@ -7006,7 +7048,7 @@ const Railway=(()=>{
       for(let i=0;i<(reward?18:34);i++){
         const a=i*2.39996,r=(.12+v)*(56+sin(i*13)**2*103);
         const x=cos(a)*r-v*32,yy=sin(a)*r-v*45+v*v*120;
-        if(!reward&&i%3===0){
+        if(!reward&&(hit||o.kind!==3)&&i%3===0){
           c.save();c.translate(x,yy);c.rotate(a+t*6);
           rect(c,-5,-4,10,8,1,['#f66435','#ac533f','#55708a'][i%5%3],ink,1.65);c.restore();
         }else glint(c,x,yy,3+sin(i)**2*6,i%3?gold:paper);
@@ -7069,7 +7111,7 @@ const Railway=(()=>{
       const w=Math.min(368,W-18),s=Math.min(w/323,1);
       plank(c,0,166,w,110);
       text(c,Math.floor(q.x)+' m    '+Mine.score(q)+' 分',0,135,22*s,paper,800);
-      text(c,'蓝晶 '+q.crystals+'   ·   冲刺 '+q.bursts+' 次   ·   撞碎 '+q.smashed+' 次',0,167,15*s,mint,800);
+      text(c,'蓝晶 '+q.crystals+'   ·   冲刺 '+q.bursts+' 次   ·   破障 '+q.smashed+' 次',0,167,15*s,mint,800);
       const msg=(q.training?'慢速':'标准')+(q.endless?'最远 '+best+' m':'最高 '+best+' 分');
       text(c,msg+'    极速 '+q.top+' km/h',0,198,14*s,gold,700);
       const tip=q.failed?'遇到'+q.failed.name+'走'+Mine.nameOf(q.failed.dir):'收集了 '+q.gold+' 颗大金钻';
@@ -7179,7 +7221,7 @@ const Railway=(()=>{
     fish:['钓鱼','下滚放钩，咬钩后上滚收线。张力变红时先下滚放松一格，鱼会退一点。停下来鱼也会等你。钓上来后继续下滚，去找下一种鱼。'],
     weave:['织布机','上滚和下滚会往相反方向织。换向会织出一枚小花纹，试试上三格、下两格。点配色名换线，点下载保存最近 48 行的织纹。'],
     flight:['云间信使','向上轻滚一下就能起飞，松手会下落。再上滚抬升，想快点下降就下滚。每穿过一座浮岛得 1 分，飞过中间还能摘星。点速度可以放慢，按 P 暂停或继续。触屏也可以轻点画面抬升。'],
-    mine:['双轨矿车','滚一下发车。上滚走上轨，下滚走下轨，选好轨道后不用一直滚。触屏点画面上半或下半，也能上下滑动。跟着蓝晶走，避开红叉。连续收齐 3 串蓝晶就会开启黄金冲刺。接下来两处障碍都会亮起闪电标志，撞开一个得 260 分。补给点上轨补一颗心，满心时拿护盾，下轨拿大金钻加 600 分。闯关到 1,000 米就赢。按 E 切换无尽模式，体力耗尽后上滚换路，下滚原路再战。P 暂停，M 切换声音。标准和慢速分别记成绩，用过慢速的一局计入慢速。'],
+    mine:['双轨矿车','滚一下发车。上滚走上轨，下滚走下轨，选好轨道后不用一直滚。触屏点画面上半或下半，也能上下滑动。跟着蓝晶走，避开红叉。连续收齐 3 串蓝晶就会开启黄金冲刺。接下来两处障碍会亮起闪电标志，撞开路障或驶过断轨上的金桥都得 260 分。补给点上轨补一颗心，满心时拿护盾，下轨拿大金钻加 600 分。闯关到 1,000 米就赢。按 E 切换无尽模式，体力耗尽后上滚换路，下滚原路再战。P 暂停，M 切换声音。标准和慢速分别记成绩，用过慢速的一局计入慢速。'],
     ruins:['遗迹跑酷','向上滚一下出发。看到石栏或断桥就上滚跳跃，遇到低门向下滚滑铲。等箭头亮起再动手，连续完美通过三道机关可召唤金羽，抵消一次失误。闯关跑到 720 米就赢了。点“无尽”或按 E 切到随机路线。点“标准”可放慢，触屏轻点跳跃、下滑滑铲。按 P 暂停，按 M 切换声音。'],
     snow:['雪崩追逐','上滚起跳，快速连滚跳得更高。腾空后再上滚做空翻。落点变金色时下滚，贴坡加速。连续完美贴坡 3 次就能冲碎障碍。在地面下滚压身加速。跳上冰桥或直行穿冰洞，接住企鹅能抵消一次摔倒，抓住飞鹰能滑翔。逃到 1,200 米外的木屋就赢了。轻点画面也能起跳。按 P 暂停，按 M 切换声音。'],
     quest:['浮岛火球战','上滚 5 格发射。红球飞来时下滚可以格挡，等提示变黄再下滚就能弹反。连续弹反 3 次点亮三枚火焰，下一发自动变成三倍伤害的巨大火球。普通格挡或受伤会中断连击，已获得的巨大火球能带到下一关。第一关红球会等你。点“标准”可放慢，按 P 暂停，按 M 切换声音。']
