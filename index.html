@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#92c6e5">
-<title>滚轮一切正常 · 火球战</title>
+<title>滚轮一切正常 · 三连弹反</title>
 <meta name="description" content="一台用鼠标滚轮玩的小游戏机。穿过浮岛摘星星，蓄力发射火球，还能钓鱼、织布和弹旋律。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='4' y='2' width='40' height='44' rx='16' fill='%234e76f6' stroke='%23192b4a' stroke-width='3'/%3E%3Cpath stroke='%23192b4a' stroke-width='5' stroke-linecap='round' d='M17 20v5m14-5v5'/%3E%3Cpath stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none' d='M18 31q6 5 12 0'/%3E%3C/svg%3E">
 <style>* {box-sizing:border-box}
@@ -157,6 +157,29 @@ h1{font-size:clamp(24px,3.16cqw,39px);letter-spacing:.028em;font-weight:900;line
 #panel[data-mode=quest]:is([data-cue=danger],[data-cue=hurt],[data-cue=perfect]) #promptIcon{color:inherit}
 #panel[data-mode=quest][data-cue=perfect] .prompt{background:#ffe177;color:#693403}
 #panel[data-mode=quest][data-cue=guard] .prompt{background:#dbf3ff;color:#105182}
+#panel[data-mode=quest][data-cue=giant] .prompt{
+  color:#721f0b;background:linear-gradient(95deg,#ffad4c,#ffe39a 32%,#ffe9a4 62%,#ffab47);
+}
+#panel[data-mode=quest][data-cue=giant] #promptIcon{color:#e74619}
+#combo{display:none}
+#panel[data-mode=quest] #combo{
+  display:flex;flex:none;align-items:center;gap:.13em;white-space:nowrap;
+  border-radius:40px;background:#f5eddc;border:1.6px solid #c9b79c;
+  padding:.32em .67em .32em .82em;font-size:clamp(13px,1.38cqw,17px);
+  box-shadow:inset 0 2px 2px #64380811;
+}
+#comboLabel{font-weight:800;color:#775a39;margin-right:.3em}
+#combo .icon{width:1.42em;height:1.42em;color:#ded2bb;--flame-rim:#947e5e;--flame-core:#f4ebd9}
+#combo .lit{color:#ff5c1d;--flame-rim:#942400;--flame-core:#fff192;animation:lightUp .32s ease-out}
+#panel[data-mode=quest] #combo[data-state=ready]{
+  background:linear-gradient(160deg,#fff6bc,#ffcf60);border-color:#d9761a;
+  box-shadow:0 0 .85em #ffb32e77,inset 0 2px 1px #fff8;
+}
+#combo[data-state=ready] #comboLabel{color:#81250d}
+#combo[data-state=broken] .icon{animation:burnOut .38s ease-out}
+@keyframes lightUp{0%{transform:scale(.6) rotate(-17deg)}46%{transform:scale(1.38) rotate(9deg)}100%{transform:none}}
+@keyframes burnOut{0%{transform:translateY(0)}35%{transform:translateY(3px);opacity:.46}100%{transform:none;opacity:1}}
+#quakeRow:has(:disabled){opacity:.52}
 #panel[data-mode=flight] #game{cursor:pointer}
 #panel[data-mode=music] {background-color:#f5f1ff;background-image:linear-gradient(90deg,#8c80d015 1px,transparent 1px),linear-gradient(#8c80d015 1px,transparent 1px)}
 #panel[data-mode=weave] {background-color:#fff7e5;background-image:radial-gradient(#e7d9bc 1px,transparent 1.5px);background-size:14px 14px}
@@ -253,6 +276,9 @@ input[type=range]{cursor:pointer;width:48%;margin:0}
   .mini{min-height:39px;min-width:39px}
 }
 @container(max-width:890px) {
+  #panel[data-mode=quest] #badge{display:none}
+  #panel[data-mode=quest] #combo{padding:.28em .57em}
+  #combo .icon{width:1.22em;height:1.28em}
   .console{--side:14%;--pad:3cqw}
   .frame {padding:8px}
   .shuttle{gap:15px}
@@ -265,6 +291,8 @@ input[type=range]{cursor:pointer;width:48%;margin:0}
   .controls{margin-top:20px}
 }
 @container(max-width:730px){
+  #comboLabel{display:none}
+  #panel[data-mode=quest] #combo{padding:.28em .49em}
   .console{--side:14%;--stroke:2.5px;padding:20px 3cqw 25px;border-radius:28px}
   header{margin-bottom:18px}
   .mark{width:47px}
@@ -343,6 +371,8 @@ input[type=range]{cursor:pointer;width:48%;margin:0}
   #panel[data-mode=free] #alt .opt{display:inline}
 }
 @container(max-width:380px) {
+  #panel[data-mode=quest] #combo{padding:.25em .29em;gap:0}
+  #combo .icon{width:1.08em;height:1.18em}
   .console{padding-inline:10px;--side:44px}
   .playfield{gap:7px}
   .frame{padding:4px;border-radius:16px}
@@ -421,6 +451,9 @@ input[type=range]{cursor:pointer;width:48%;margin:0}
   .mode{height:33px}
 }
 @media(max-width:355px) {
+  #panel[data-mode=quest] #meterB{display:none}
+  #panel[data-mode=quest] #combo{border:none;background:transparent;box-shadow:none;padding:0}
+  #combo .icon{width:.91em;height:1.11em}
   #zoom{display:none}
   .panelHead #badge::before{display:none}
   .panelHead #badge{font-size:11px}
@@ -445,6 +478,7 @@ html.reduce *{transition:none!important;animation:none!important}
     <symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 5-6 6 6 6m-6-6h10q7 0 7 8"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.4 3 6.2 6.8 1-4.9 4.8 1.2 6.8-6.1-3.3-6.1 3.3 1.2-6.8-4.9-4.8 6.8-1Z" fill="#ffc943" stroke-width="1.8"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M11 2c2 5-3 7-4 10Q5 11 5 8C-1 18 7 22 12 22c9 0 12-10 6-15q.5 3-2 5C17 6 14 3 11 2Z" fill="currentColor" stroke="var(--flame-rim,#962b14)" stroke-width="1.8"/><path d="M12 21c-5 0-4-5-2-6q0 2 1 2 2-1 2-5c4 4 4 9-1 9Z" fill="var(--flame-core,#fff194)" stroke="none"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></symbol>
     <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4.5"/></symbol>
@@ -519,6 +553,10 @@ html.reduce *{transition:none!important;animation:none!important}
                 <span class="meter" id="meterA"><span class="meterIcon"></span><span class="meterName"></span><b>0</b></span>
                 <span class="meter" id="meterB"><span class="meterIcon"></span><span class="meterName"></span><b>0</b></span>
               </div>
+              <div id="combo" role="img" title="连续完美弹反 3 次，下一发火球造成 3 倍伤害">
+                <span id="comboLabel">连击</span>
+                <svg class="icon"><use href="#i-flame"/></svg><svg class="icon"><use href="#i-flame"/></svg><svg class="icon"><use href="#i-flame"/></svg>
+              </div>
               <div class="tools">
                 <span id="badge"></span>
                 <button type="button" class="mini" id="alt" hidden></button>
@@ -586,6 +624,7 @@ html.reduce *{transition:none!important;animation:none!important}
     <label>滚动灵敏度<select id="sense"><option value="0.5">慢一点</option><option value="1">标准</option><option value="2">快一点</option></select></label>
     <label>反转滚轮方向<input type="checkbox" id="reverse"></label>
     <label>减少动效<input type="checkbox" id="less"></label>
+    <label id="quakeRow">火球战震屏<input type="checkbox" id="quake" checked></label>
     <label>音量<input type="range" id="volume" min="0" max="100" step="5" value="45"></label>
     <p class="key-help">按 1 到 7 切换玩法，↑ ↓ 代替滚轮。P 暂停飞行或火球战，M 切换声音，R 重来，F 全屏，Esc 关闭弹窗。</p>
     <p class="aside">“检测”只是开场彩蛋。设置、图鉴和游戏纪录只保存在本机。</p>
@@ -721,7 +760,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Arcade;
    The first island waits at both gestures so it is safe to learn by doing. */
 const Duel=(()=>{
   'use strict';
-  const capacity=5,maxHP=5,wind=650,travel=445;
+  const capacity=5,maxHP=5,wind=650,travel=445,giantTravel=510;
+  const comboSize=3,fireDamage=3,giantDamage=fireDamage*3;
   // Delay before each shot, then travel time. Each island has its own rhythm.
   const foes=[
     {name:'茸茸菇',hp:6,color:'#ec6c4d',pattern:[[800,1800]]},
@@ -735,10 +775,14 @@ const Duel=(()=>{
     hp:maxHP,enemy:foes[0].hp,charge:0,fromCharge:0,changed:-Infinity,
     fireAt:Infinity,reloadAt:0,fire:null,orb:null,returning:null,blast:null,
     guardAt:-Infinity,guardUntil:-Infinity,defense:null,
-    nextAt:Infinity,warning:false,attempt:0,shots:0,parries:0,blocks:0
+    nextAt:Infinity,warning:false,attempt:0,shots:0,parries:0,blocks:0,
+    streak:0,bestStreak:0,stock:0,giants:0,unlocked:-Infinity,breakAt:-Infinity,
+    giantBlast:null,hitStop:0
   });
   const running=q=>!q.paused&&(q.phase==='battle'||q.phase==='clear');
-  const ticking=q=>running(q)||(!q.paused&&(q.clock-q.ended<1320||q.guardUntil>q.clock));
+  const finale=q=>q.giantBlast?.at===q.ended?860:400;
+  const ticking=q=>running(q)||(!q.paused&&(q.clock-q.ended<finale(q)+920||q.guardUntil>q.clock));
+  const progress=q=>q.streak%comboSize;
   const lesson=q=>q.stage===0&&q.shots>0;
   const gap=q=>q.orb?Math.min(1,(q.clock-q.orb.at)/q.orb.duration):0;
   const golden=q=>!!q.orb&&q.clock>=q.orb.at+q.orb.duration-Math.min(490,q.orb.duration*.37);
@@ -749,8 +793,9 @@ const Duel=(()=>{
   const result=q=>q.phase==='won'||q.phase==='lost';
   function startIsland(q){
     const stage=q.stage+1,hp=Math.min(maxHP,q.hp+1);
-    Object.assign(q,fresh(),{stage,hp,enemy:foes[stage].hp,gentle:q.gentle,
-      clock:q.clock,parries:q.parries,blocks:q.blocks,shots:q.shots});
+    const {gentle,clock,parries,blocks,shots,streak,bestStreak,stock,giants}=q;
+    Object.assign(q,fresh(),{stage,hp,enemy:foes[stage].hp,gentle,
+      clock,parries,blocks,shots,streak,bestStreak,stock,giants});
   }
   function pattern(q){
     const list=foes[q.stage].pattern;
@@ -763,6 +808,9 @@ const Duel=(()=>{
   function finish(q,win){
     q.phase=win?(q.stage===foes.length-1?'won':'clear'):'lost';
     q.ended=q.clock;
+    // A faster reflected orb can finish the island before a giant shot lands.
+    // Bank that shot for the next island instead of losing the reward.
+    if(q.phase==='clear'&&q.fire?.giant)q.stock++;
     q.charge=0;q.fromCharge=0;q.fireAt=q.nextAt=Infinity;
     q.orb=q.fire=q.returning=null;q.guardUntil=-Infinity;q.warning=false;
     return {kind:q.phase,note:win?8:1};
@@ -771,25 +819,44 @@ const Duel=(()=>{
     const dealt=Math.min(q.enemy,amount);
     q.enemy-=dealt;
     q.blast={at:q.clock,source,dealt};
-    events.push({kind:'impact',note:source==='return'?10:5});
+    if(source==='giant'){
+      q.giantBlast=q.blast;q.hitStop=58;q.giants++;
+    }
+    events.push({kind:'impact',note:source==='return'?10:5,giant:source==='giant',dealt});
     if(!q.enemy)events.push(finish(q,true));
   }
+  function interrupt(q){
+    if(progress(q))q.breakAt=q.clock;
+    q.streak=0;
+  }
   function intercept(q,perfect){
-    const x=gap(q);
-    q.defense={at:q.clock,kind:perfect?'parry':'block'};
+    const x=gap(q),assist=!perfect&&lesson(q);
+    q.defense={at:q.clock,kind:perfect?'parry':'block',assist};
     q.guardUntil=q.clock+190;
     if(perfect){
-      q.parries++;
-      q.returning={at:q.clock,x};
-    }else q.blocks++;
+      q.parries++;q.streak++;
+      q.bestStreak=Math.max(q.bestStreak,q.streak);
+      if(progress(q)===0){
+        q.stock++;q.unlocked=q.clock;
+        q.defense.earned=true;
+      }
+    }else{q.blocks++;interrupt(q);}
+    // Practice can reflect an early shield to keep the lesson moving,
+    // but only an actual timed input lights a combo flame.
+    if(perfect||assist){
+      q.returning={at:q.clock,x,assist};
+      if(q.stock&&full(q))q.fireAt=Math.max(q.fireAt,q.clock+travel*.86+95);
+    }
     q.orb=null;
     if(!lesson(q))schedule(q);
-    return {kind:q.defense.kind,note:perfect?9:5};
+    // The award is playable breathing room, even in the middle of a fast volley.
+    if(q.defense.earned)q.nextAt=Math.max(q.nextAt,q.clock+2450);
+    return {kind:q.defense.kind,note:perfect?9:5,streak:q.streak,earned:!!q.defense.earned};
   }
   function input(q,d,count=1){
     if(q.paused||q.phase==='clear')return null;
     if(result(q)){
-      if(d<0||q.clock-q.ended<850)return null;
+      if(d<0||q.clock-q.ended<finale(q)+450)return null;
       Object.assign(q,fresh(),{gentle:q.gentle});
     }
     if(d<0){
@@ -810,8 +877,11 @@ const Duel=(()=>{
     }
     q.fromCharge=chargeView(q);q.changed=q.clock;
     q.charge=Math.min(capacity,q.charge+count);
-    if(full(q))q.fireAt=Math.max(q.clock+172,q.reloadAt);
-    return {kind:'charge',note:3+q.charge,level:q.charge};
+    if(full(q)){
+      const queued=q.stock&&q.returning?q.returning.at+travel*.86+95:0;
+      q.fireAt=Math.max(q.clock+(q.stock?300:172),q.reloadAt,queued);
+    }
+    return {kind:'charge',note:3+q.charge,level:q.charge,giant:q.stock>0};
   }
   function chargeView(q){
     if(!q.charge)return 0;
@@ -820,13 +890,14 @@ const Duel=(()=>{
   }
   function step(q,events){
     const t=q.clock;
-    if(q.phase==='clear'&&t-q.ended>=1540){
+    if(q.phase==='clear'&&t-q.ended>=finale(q)+1140){
       startIsland(q);events.push({kind:'island',note:6});return;
     }
     if(q.phase!=='battle')return;
-    if(q.fire&&t-q.fire.at>=travel){
+    if(q.fire&&t-q.fire.at>=q.fire.duration){
+      const giant=q.fire.giant;
       q.fire=null;
-      damage(q,'fire',3,events);
+      damage(q,giant?'giant':'fire',giant?giantDamage:fireDamage,events);
       if(q.phase!=='battle')return;
       if(lesson(q))schedule(q);
     }
@@ -836,9 +907,11 @@ const Duel=(()=>{
       if(q.phase!=='battle')return;
     }
     if(q.fireAt<=t){
-      q.fire={at:t};q.charge=q.fromCharge=0;q.shots++;
+      const giant=q.stock>0;
+      if(giant)q.stock--;
+      q.fire={at:t,giant,duration:giant?giantTravel:travel};q.charge=q.fromCharge=0;q.shots++;
       q.fireAt=Infinity;q.reloadAt=t+1010;
-      events.push({kind:'fire',note:7});
+      events.push({kind:'fire',note:7,giant});
     }
     if(!q.warning&&q.nextAt-t<=wind){
       q.warning=true;events.push({kind:'warning',note:3});
@@ -855,12 +928,12 @@ const Duel=(()=>{
         if(!guarded(q))events.push({kind:'gold',note:8});
       }
       if(lesson(q)&&p>=.85){
-        if(guarded(q))events.push(intercept(q,true));
+        if(guarded(q))events.push(intercept(q,false));
         else if(!q.orb.waiting){q.orb.waiting=true;events.push({kind:'coach',note:7});}
       }else if(p>=1){
         if(guarded(q))events.push(intercept(q,false));
         else{
-          q.orb=null;q.hp--;q.defense={kind:'hurt',at:t};
+          q.orb=null;q.hp--;q.defense={kind:'hurt',at:t};interrupt(q);
           events.push({kind:'hurt',note:1});
           if(q.hp===0)events.push(finish(q,false));
           else schedule(q);
@@ -875,6 +948,10 @@ const Duel=(()=>{
     while(left>1e-6&&ticking(q)){
       // The practice orb remains exactly on its mark until a down gesture.
       if(waiting(q))break;
+      if(q.hitStop>0){
+        const frozen=Math.min(q.hitStop,left);
+        left-=frozen;q.hitStop-=frozen;continue;
+      }
       const dt=Math.min(10,left);
       q.clock+=dt;left-=dt;
       step(q,events);
@@ -883,10 +960,17 @@ const Duel=(()=>{
   }
   function hint(q){
     if(q.paused)return ['继续','滚一下或按 P 继续','play','pause'];
-    if(q.phase==='clear')return ['过关！','准备前往下一座岛','star','won'];
+    if((q.phase==='clear'||q.phase==='won')&&q.giantBlast?.at===q.ended&&q.clock-q.ended<760){
+      return ['击破！','巨大火球击败了'+foes[q.stage].name+'！','flame','giant'];
+    }
+    if(q.phase==='clear')return ['过关！',q.stock?'巨大火球带到下一关！':'准备前往下一座岛','star',q.stock?'giant':'won'];
     if(q.phase==='won')return ['全岛点亮','上滚再来一局','up','won'];
     if(q.phase==='lost')return ['再试一次','上滚重新出发','up','hurt'];
-    if(q.returning)return ['弹反！',lesson(q)?'红球弹回去了！':'弹回去！继续上滚蓄力','star','perfect'];
+    if(q.returning){
+      if(q.defense?.earned)return [q.streak+' 连击！','巨大火球就绪！下一发三倍伤害','flame','giant'];
+      if(q.returning.assist)return ['挡住了','下次等金环亮起再下滚，能打连击','quest','guard'];
+      return [q.streak+' 连击！',lesson(q)?'红球弹回去了！':progress(q)===2?'再弹反一次，点亮巨大火球！':'弹回去！继续上滚蓄力','star','perfect'];
+    }
     if(q.orb&&!guarded(q)){
       if(golden(q))return ['↓ 弹反','现在下滚，把红球弹回去！','down','perfect'];
       return ['红球来了','下滚格挡，进金环时能弹回','down','danger'];
@@ -896,6 +980,9 @@ const Duel=(()=>{
     }
     if((q.orb||q.warning)&&guarded(q))return ['护盾已开',lesson(q)?'准备接住红球！':full(q)?'护盾已开，火球就绪':'已格挡，再上滚 '+(capacity-q.charge)+' 格','quest','guard'];
     if(q.warning)return ['即将出招','留意红球，靠近时下滚','quest','danger'];
+    if(q.fire?.giant)return ['发射！','三倍伤害！','flame','giant'];
+    if(q.giantBlast&&q.clock-q.giantBlast.at<615)return ['命中！','巨大火球命中！','flame','giant'];
+    if(q.stock)return ['巨大火球',full(q)?'蓄力完成，巨大火球发射！':(q.charge?'再':'')+'上滚 '+(capacity-q.charge)+' 格发射巨大火球','up','giant'];
     if(q.defense?.kind==='hurt'&&q.clock-q.defense.at<740)return ['受伤 −1','红球飞来时，往下滚','down','hurt'];
     if(guarded(q))return ['护盾已开','上滚蓄力，满了自动发射','up','guard'];
     if(full(q))return ['蓄满了','火球蓄满，自动发射！','up','fire'];
@@ -905,7 +992,8 @@ const Duel=(()=>{
     if(q.stage===0)return ['火球教学','向上滚 5 格，蓄满自动发射','up','fire'];
     return ['火球 0/5','↑ 蓄力发射　↓ 格挡红球','','normal'];
   }
-  return {fresh,foes,capacity,maxHP,wind,travel,running,ticking,lesson,gap,golden,guarded,
+  return {fresh,foes,capacity,maxHP,wind,travel,giantTravel,comboSize,progress,finale,fireDamage,giantDamage,
+    running,ticking,lesson,gap,golden,guarded,
     waiting,full,pause,result,input,chargeView,advance,hint};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Duel;
@@ -1145,7 +1233,7 @@ if (typeof module!=='undefined' && module.exports) module.exports=Roll;
 
 const AudioToy = (() => {
   'use strict';
-  let ctx, bus, enabled=false, volume=.45;
+  let ctx, bus, enabled=false, volume=.45,air=null;
   const playing=new Set();
   const hz = i => 164.814*Math.pow(2,Roll.notes[i%Roll.notes.length]/12);
   function level(){
@@ -1211,6 +1299,81 @@ const AudioToy = (() => {
       partial(ctx,bus,t,hz(n)*3.62,dur*.38,amplitude*.16);
     }
   }
+  // Filtered air gives the rising flame and the impact different textures.
+  // Reuse a short deterministic noise source so the game stays self-contained.
+  function rush(t,start,end,duration,level,attack=.01,kind='bandpass'){
+    if(!air){
+      air=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
+      const pcm=air.getChannelData(0);
+      let seed=69311;
+      for(let i=0;i<pcm.length;i++){
+        seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+        pcm[i]=seed/2147483648-1;
+      }
+    }
+    const osc=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),env=ctx.createGain();
+    osc.buffer=air;filter.type=kind;
+    filter.Q.setValueAtTime(.76,t);
+    filter.frequency.setValueAtTime(start,t);
+    filter.frequency.exponentialRampToValueAtTime(end,t+duration*.72);
+    env.gain.setValueAtTime(.0001,t);
+    env.gain.exponentialRampToValueAtTime(level,t+attack);
+    env.gain.exponentialRampToValueAtTime(.0001,t+duration);
+    osc.connect(filter);filter.connect(env);env.connect(bus);
+    const voice={osc,env,group:'toy'};playing.add(voice);
+    osc.onended=()=>{playing.delete(voice);osc.disconnect();filter.disconnect();env.disconnect();};
+    osc.start(t);osc.stop(t+duration+.01);
+  }
+  function duelAccent(e,t){
+    const tone=(hz,life,level,when=0,wave='sine',sweep=1,attack=.006)=>
+      partial(ctx,bus,t+when,hz,life,level,wave,attack,sweep);
+    if(e.kind==='parry'){
+      const stage=(e.streak-1)%3;
+      const root=[493.88,622.25,739.99][stage];
+      tone(root*1.5,.136,.18,0,'triangle',.66);
+      rush(t,2820,960,.114,.15,.003);
+      tone(root,.396,.224,.03);
+      tone(root*2,.264,.068,.04,'sine',1.003);
+      if(e.earned){
+        [493.88,622.25,739.99,987.77,1479.98].forEach((n,i)=>tone(n,.49,.15,.057+i*.054));
+        tone(246.94,.53,.22,0,'triangle',.5,.054);
+        rush(t+.045,350,3150,.389,.27,.162);
+      }else tone(root*1.5,.27,.096,.112);
+      return true;
+    }
+    if(!e.giant)return false;
+    if(e.kind==='charge'){
+      tone(hz(e.note)*1.29,.274,.165,0,'sine',.79);
+      tone(hz(e.note)*.42,.24,.116,0,'triangle',.61);
+      if(e.level===Duel.capacity){
+        rush(t,310,2890,.292,.30,.142);
+        tone(492,.29,.167,.01,'sine',.378,.077);
+        tone(987.77,.24,.08,.09);
+      }
+      return true;
+    }
+    if(e.kind==='fire'){
+      // Low launch impulse followed by a sweeping, airy tail.
+      tone(92,.38,.39,0,'sine',3.62);
+      tone(146.83,.35,.19,.034,'triangle',2.62);
+      rush(t,1930,158,.55,.46,.028);
+      rush(t+.087,470,2690,.427,.27,.154);
+      tone(586,.368,.064,.154,'sine',.33,.076);
+      return true;
+    }
+    if(e.kind==='impact'){
+      // Snap, bass body, then falling fragments in sync with the two shock rings.
+      rush(t,4950,655,.129,.47,.003);
+      tone(64,.84,.53,.009,'sine',3.01);
+      tone(114,.53,.233,.027,'triangle',1.82);
+      rush(t+.027,1590,90,.882,.68,.03,'lowpass');
+      tone(53,.64,.23,.119,'sine',2.39);
+      rush(t+.174,830,126,.515,.38,.023);
+      [987.77,739.99,622.25,493.88].forEach((n,i)=>tone(n,.29,.062,.143+i*.062,'sine',1.07));
+      return true;
+    }
+    return false;
+  }
   function step(e,state) {
     if(!enabled || !ctx || document.hidden) return;
     if(ctx.state!=='running') ctx.resume().catch(()=>{});
@@ -1230,6 +1393,7 @@ const AudioToy = (() => {
       partial(ctx,bus,ctx.currentTime+.002,up?690:320,.145,.14,'sine',.011,up?.54:1.7);
     } else if(state.mode==='quest'){
       const t=ctx.currentTime+.001;
+      if(duelAccent(e,t))return;
       if(e.kind==='charge'){
         partial(ctx,bus,t,hz(e.note)*1.21,.27,.161,'sine',.005,.86);
         if(e.level===Duel.capacity)click(10,.125,.043,.27);
@@ -1242,8 +1406,8 @@ const AudioToy = (() => {
         partial(ctx,bus,t,205,.395,.13,'sine',.051,1.92);
       }else if(e.kind==='warning'){
         click(1,.117,.01,.21);click(1,.117,.12,.19);
-      }else if(e.kind==='parry'||e.kind==='block'||e.kind==='guard'){
-        partial(ctx,bus,t,e.kind==='parry'?839:460,.245,.178,'triangle',.007,.68);
+      }else if(e.kind==='block'||e.kind==='guard'){
+        partial(ctx,bus,t,460,.245,.178,'triangle',.007,.68);
       }else if(e.kind!=='coach')click(e.note,.135,0,.231);
     } else if(state.mode==='fish') {
       partial(ctx,bus,ctx.currentTime+.002,hz(e.note),.24,.24,'sine',.012,.54);
@@ -1252,9 +1416,10 @@ const AudioToy = (() => {
       pass:[5,7],wake:[2,4,5,7,9,10],catch:[6,8,10],peek:[6,3],close:[2,4,5],
       star:[5,7,9,10],align:[9],bite:[5,8],land:[3,5,7,8,10],knot:[4],
       fall:[4,2,0],spark:[10,12],gate:[7,9],travel:[4,7,8],journey:[3,5],
-      parry:[7,10,12],block:[6,8],clear:[4,7,9,10],lost:[4,2,0],won:[4,7,9,8,10,12,14]
+      block:[6,8],clear:[4,7,9,10],lost:[4,2,0],won:[4,7,9,8,10,12,14]
     }[e.kind];
-    if(phrase) phrase.forEach((n,i)=>click(n,.14,.035+i*.072,.4));
+    const finish=state.mode==='quest'&&(e.kind==='clear'||e.kind==='won')&&state.quest.giantBlast?.at===state.quest.ended;
+    if(phrase) phrase.forEach((n,i)=>click(n,.14,(finish?.45:.035)+i*.072,.4));
   }
   function play(music) {
     if(!enabled || !ctx) return;
@@ -2173,6 +2338,177 @@ const CloudRoute=(()=>{
 })();
 
 
+/* Special shot. Its movement, fragments and camera all follow the paused game clock. */
+const GiantFX=(()=>{
+  'use strict';
+  const {tau,oval,dot,path,glint,grad}=Art;
+  const {clamp}=Roll;
+  function glow(c,x,y,r,rgb,opacity=.86){
+    const g=c.createRadialGradient(x,y,.03*r,x,y,r);
+    g.addColorStop(0,'rgba('+rgb+','+opacity+')');
+    g.addColorStop(.55,'rgba('+rgb+','+opacity*.46+')');
+    g.addColorStop(1,'rgba('+rgb+',0)');dot(c,x,y,r,g);
+  }
+  function ring(c,x,y,r,width,colour,start=0,end=tau){
+    c.beginPath();c.arc(x,y,r,start,end);c.lineWidth=width;c.strokeStyle=colour;c.stroke();
+  }
+  function camera(c,w,h,q,v){
+    if(v.reduce||!v.shake||q.paused)return;
+    const t=q.clock,hit=t-(q.giantBlast?.at??-10000);
+    const fire=q.fire?.giant?t-q.fire.at:9999;
+    const jerk=Math.max(0,1-hit/415)**1.66,kick=Math.max(0,1-fire/210)**1.5;
+    if(!jerk&&!kick)return;
+    const base=Math.min(h*.047,w*.019,11);
+    const moveX=base*(jerk*(Math.cos(hit*.108)*.8+.2*Math.cos(hit*.195))-kick*.52*Math.cos(fire*.071));
+    const moveY=base*(jerk*Math.sin(.144*hit+.77)*.71+kick*.24*Math.sin(fire*.1));
+    const size=1+Math.max(2.2*Math.abs(moveX)/w,2.3*Math.abs(moveY)/h,.043*jerk,.025*kick);
+    c.translate(w*.5+moveX,h*.5+moveY);c.scale(size,size);c.translate(-w*.5,-h*.5);
+  }
+  function light(c,x,y,r,t,amount){
+    if(amount<=0||amount>1)return;
+    c.save();c.globalAlpha=1-amount**1.7;
+    const p=1-(1-amount)**3;
+    glow(c,x,y,r*1.48,'255,184,41');
+    for(let i=0;i<3;i++){
+      const a=t*.006+tau*i/3;
+      ring(c,x,y,r*(.45+.56*p),3.3,'#fff7a7',a,a+1.61);
+      ring(c,x,y,r*(.51+.56*p),1.7,'#ff7325',a+.13,a+1.78);
+    }
+    for(let i=0;i<14;i++){
+      const a=i*2.39996;
+      const dist=r*(.46+p*(.43+(i*19%7)*.095));
+      const xx=x+Math.cos(a)*dist,yy=y+Math.sin(a)*dist;
+      glint(c,xx,yy,Math.min(11,r*.127)*(1-amount*.65),i%2?'#fff9a8':'#ffbf18');
+    }
+    c.restore();
+  }
+  function streaks(c,w,y,r,t){
+    c.save();c.globalAlpha=.33;
+    for(let i=0;i<19;i++){
+      const u=(i*.3487+t*.0024)%1,px=w*(1.26*u-.16);
+      const py=y+(i%2?1:-1)*r*(1.03+(i*13%15)*.136);
+      const len=w*(.035+.023*(i%6));
+      path(c,[[px-len,py+1],[px,py],[px-.24*len,py+1.7+i%3],[px-len,py+1]],i%3?'#fff9a4':'#fffef3');
+    }
+    c.restore();
+  }
+  function sun(c,x,y,r,ms,launched,still){
+    const t=still?0:ms,swirl=Math.sin(t*.024);
+    c.save();c.translate(x,y);c.scale(r,r);
+    glow(c,0,0,2.12,'255,107,14',.94);
+    glow(c,0,0,1.58,'255,223,74',.82);
+    if(launched&&!still){
+      // Broad flame ribbons bend separately so the comet is legible at high speed.
+      const length=2.95+.21*Math.sin(.031*t);
+      path(c,[[.4,-.85],[-.93,-1.25,-1.24,-.18,-length,-.94],
+        [-length+.38,-.56,-2.35,-.36,-1.85,-.22],[-2.8,-.27,-length-.84,.13],
+        [-2.1,.23,-1.53,.49],[-2.14,.46,-length,.82],
+        [-1.53,.74,-.9,1.26,.29,.93]],
+        grad(c,-length,0,0,0,['#ff9a0c','#f54b17','#eb2d20']),'#9d2813',.058,true);
+      path(c,[[0,-.71],[-.94,-.86,-1.4,-.23,-length*.78,-.54],[-1.47,-.02],
+        [-2.1,-.08,-length*.93,.15],[-1.34,.086,-1.22,.49],[-2.21,.61],[-1.31,.67,0,.79]],
+        '#ffcc28',null,0,true);
+      path(c,[[0,-.47],[-.84,-.58,-1.16,-.04,-1.98,-.08],[-1.3,.13,-.57,.19,-1.53,.412],[0,.52]],
+        '#fff6ae',null,0,true);
+      for(let i=0;i<14;i++){
+        const u=(t*.0036+i*.173)%1;
+        const px=-1-u*3.52,py=(i%2?1:-1)*(.58+Math.sin(3*i+t*.01)*.18+(i%5)*.133);
+        oval(c,px,py,(1-u)*(.09+.135*(i%3)),.042*(1-u*.72),i%2?'#fff2ae':'#ff6f1c');
+      }
+    }
+    // Curled orange corona, bright core and a slowly revolving double halo.
+    for(let i=0;i<11;i++){
+      const a=tau*i/11+t*.0021;
+      const reach=1.1+.15*Math.sin(.024*t+i*4.27);
+      c.save();c.rotate(a);
+      path(c,[[.58,-.43],[.99,-.42,reach-.11,-.22,reach+.09,.25],
+        [reach-.21,.08,1.02,.39,.65,.43]],
+        i%2?'#ff5318':'#ee321f','#c33c11',.032,true);
+      path(c,[[.68,-.26],[1.02,-.18,reach-.04,.079],[.99,.014,.71,.32]],'#ffbf16');
+      c.restore();
+    }
+    dot(c,0,0,.91,'#ff8b10','#b93510',.055);
+    dot(c,0,0,.79,'#ffca25','#fff384',.066);
+    const hot=c.createRadialGradient(.15,.14,.03,.05,.02,.72);
+    hot.addColorStop(0,'#fffffb');hot.addColorStop(.59,'#fff8a6');hot.addColorStop(.98,'#ffad15');
+    dot(c,0,0,.72,hot);
+    for(let i=0;i<3;i++){
+      const a=t*.005+tau*i/3;
+      ring(c,0,0,1.16+.029*swirl,.039,'#fffbd0',a,a+1.395);
+      ring(c,0,0,1.25,.023,'#ffd331',a+.15,a+1.48);
+      glint(c,1.203*Math.cos(a),1.203*Math.sin(a),.15,'#fffbe4');
+    }
+    c.save();c.rotate(-.21);
+    glint(c,0,0,.699,'#fffad0');glint(c,0,0,.541,'#fff');
+    c.restore();
+    c.restore();
+  }
+  function detonate(c,x,y,r,ms){
+    if(ms<0||ms>890)return;
+    const blast=Math.min(1,ms/435);
+    const grow=1-(1-blast)**3,fade=1-blast**1.78;
+    c.save();c.translate(x,y);c.scale(r,r);
+    // The first held frame has a hard, compact star. Two rings spread at different speeds.
+    if(blast<1){
+      c.save();c.globalAlpha=fade;
+      glow(c,0,0,1.85+grow*.9,'255,144,39',.93);
+      ring(c,0,0,.39+grow*1.68,.11*(1-blast)+.019,'#ffdc52');
+      ring(c,0,0,.31+grow*1.47,.036,'#fffbe6');
+      for(let i=0;i<17;i++){
+        const a=i*tau/17+.121;
+        c.save();c.rotate(a);
+        const end=(.56+grow*1.43)*(1+.215*Math.sin(i*6.97));
+        path(c,[[.14,-.087],[end*.75,-.041],[end,0],[end*.48,.065],[.397,.114]],
+          i%3?'#ffef94':'#ff8136',null,0,true);
+        c.restore();
+      }
+      c.restore();
+    }
+    // Hot billows expand into small, translucent smoke puffs.
+    for(let i=0;i<13;i++){
+      const d=clamp((ms-(i%5)*24)/584,0,1);
+      if(d<=0||d>=1)continue;
+      const a=i*2.39996;
+      const length=.14+(1-(1-d)**3)*(.58+(i%4)*.154);
+      const px=Math.cos(a)*length,py=Math.sin(a)*length-.464*d*d;
+      const radius=(.24+.094*(i%3))*Math.sin(Math.PI*Math.sqrt(d))**.66;
+      c.save();
+      c.globalAlpha=Math.max(0,1-d**1.9);
+      dot(c,px,py,radius,d>.67?'#ae6456':'#ff6324',d>.67?'#8e5051':'#c84212',.042);
+      dot(c,px*.87,py*.87,radius*.86,d>.67?'#f2b578':'#ffbd25');
+      dot(c,px*.824,py*.822,radius*.59,d>.54?'#ffda75':'#fff197');
+      c.restore();
+    }
+    if(ms<340){
+      const a=ms/340;
+      c.save();c.globalAlpha=1-a*a;
+      const radius=.73+.26*Math.sin(a*3.14);
+      dot(c,0,0,radius,'#ffdf43');dot(c,0,0,radius*.783,'#fff6a8');
+      glint(c,0,0,radius*1.48,'#ffffeb');
+      c.rotate(.68);glint(c,0,0,radius*.94,'#fff');
+      c.restore();
+    }
+    // Ballistic embers retain individual speeds and a common downward acceleration.
+    for(let i=0;i<36;i++){
+      const phase=(ms-(i%6)*15)/(543+((i*3)%8)*38);
+      if(phase<=0||phase>=1)continue;
+      const a=i*2.39996+.06;
+      const speed=1.43+(i*31%14)*.154;
+      const vx=speed*Math.cos(a)-.375,vy=speed*Math.sin(a)-.6;
+      const px=phase*vx,py=phase*vy+1.43*phase*phase;
+      const width=(1-phase)*(.052+i%4*.014);
+      c.save();c.translate(px,py);
+      c.rotate(Math.atan2(vy+2.86*phase,vx));
+      oval(c,0,0,width*2.15,width,i%3?'#ffbf13':'#ff5422','#a73517',width*.28);
+      oval(c,width*.17,0,width*1.35,width*.57,'#fffdd9');
+      c.restore();
+    }
+    c.restore();
+  }
+  return {light,camera,sun,streaks,detonate};
+})();
+
+
 const LanternTrip=(()=>{
   'use strict';
   const {ink,white,tau,rect,path,oval,dot,grad,glint,line,star,buddy,confetti,text}=Art;
@@ -2389,7 +2725,7 @@ const LanternTrip=(()=>{
       fire:['#7b380f','#ffedb1'],danger:['#a22d24','#ffe6d9'],perfect:['#794407','#ffe175'],
       hurt:['#a22d24','#ffd7d6'],guard:['#08568a','#d4f5ff']
     };
-    const [fg,bg]=palette[style]||['#264081','#ecf8ff'];
+    const [fg,bg]=style==='giant'?['#982607','#ffdf72']:palette[style]||['#264081','#ecf8ff'];
     const mw=Math.min(w*.341,Math.max(size*6.68,(tag.length+1)*size)),tagH=Math.min(size*2.05,boxH*.87);
     const xx=w*.5-mw*.5,yy=cy+boxH*.5-tagH*.5;
     rect(c,xx,yy,mw,tagH,tagH*.5,bg,fg,1.7);
@@ -2460,7 +2796,8 @@ const LanternTrip=(()=>{
   function sockets(c,w,h,q,amount,t){
     const width=Math.min(210,w*.43,h*1.04),height=clamp(h*.108,12,25);
     const x=(w-width)/2,y=h*.893-height/2;
-    rect(c,x,y,width,height,height*.5,'#163149e8','#fffbdf',1.6);
+    if(q.stock)halo(c,w*.5,y+height/2,height*2.22,'255,150,32');
+    rect(c,x,y,width,height,height*.5,q.stock?'#77270e':'#163149e8',q.stock?'#ffcf34':'#fffbdf',q.stock?2.7:1.6);
     const pad=height*.23,p=(width-2*pad)/Duel.capacity;
     for(let i=0;i<Duel.capacity;i++){
       const xx=x+pad+i*p+1;
@@ -2497,6 +2834,10 @@ const LanternTrip=(()=>{
     const ballR=Math.max(8,Math.min(h*.109,w*.05)),font=clamp(Math.min(w*.041,h*.092),11,19);
     const t=q.clock,still=v.reduce,anim=still?0:t;
     const recent=at=>still||!Number.isFinite(at)?9999:t-at;
+    const giantAge=recent(q.giantBlast?.at),mega=q.fire?.giant;
+    const unlocked=recent(q.unlocked);
+    const scaledR=Math.min(h*.232,w*.116);
+    const radius=scaledR*(1+.042*Math.sin(anim*.032));
     const blastAge=recent(q.blast?.at??-Infinity);
     const victory=q.phase==='clear'||q.phase==='won',done=victory||q.phase==='lost';
     const endAge=recent(q.ended),hurt=q.defense?.kind==='hurt';
@@ -2504,16 +2845,16 @@ const LanternTrip=(()=>{
     const hit=hurt&&defAge<324;
     const pulse=(dt,period)=>Math.sin(Math.PI*clamp(dt/period,0,1));
     const castAge=recent(q.fire?.at??-Infinity);
-    const f=1-pulse(castAge,240)*.08;
-    const recoil=hit?pulse(defAge,320)*size*.12:0;
-    const knock=pulse(blastAge,270);
+    const f=1-pulse(castAge,240)*(mega?.15:.08);
+    const recoil=(hit?pulse(defAge,320)*size*.12:0)+(mega?size*.153*pulse(castAge,236):0);
+    const knock=pulse(blastAge,270)+1.9*pulse(giantAge,429);
     const shake=knock*Math.cos(blastAge*.093)*size*.029;
     const amount=still?q.charge:Duel.chargeView(q);
     const glow=.5+.5*Math.sin(anim*.012);
     const aerial=q.stage===3&&!still;
     const hover=aerial?Math.sin(anim*.007)*size*.048:0;
-    valley(c,w,h,q.stage);
-    if(done&&endAge>=400){
+    if(done&&endAge>=Duel.finale(q)){
+      valley(c,w,h,q.stage);
       if(q.phase==='clear'){
         const hh=Math.min(h*.48,w*.212);
         hero(c,w*.17,h*.561,hh,2,false,true,false,.58);
@@ -2524,18 +2865,27 @@ const LanternTrip=(()=>{
         const sz=clamp(Math.min(w*.04,h*.126),12,24);
         label(c,w*.5,h*.765,'第 '+(q.stage+1)+' 关通过',sz,'#fff6cf',ink);
         star(c,w*.835,h*.544,hh*.378,.08,true);
-        if(t-q.ended<1390&&!still)confetti(c,w*.5,h*.48,Math.min(h*.72,w*.33),t-q.ended-398,980,24);
+        if(!still)confetti(c,w*.5,h*.48,Math.min(h*.72,w*.33),endAge-Duel.finale(q),980,24);
       }else{
         if(victory)hero(c,hx,h*.586,size,2,false,true,false,.6);
         else monster(c,ex,cy,enemySize,q.stage,false,0);
         if(w>390&&victory)star(c,ex,cy,size*.427,.1,true);
         CloudRoute.tag(c,w,h,victory?'五座岛全亮了':'小滚歇会儿',
           (victory?'发射 '+q.shots+' 次':'第 '+(q.stage+1)+' 关')+' · 弹反 '+q.parries+' 次',victory?'#2453be':'#af4324');
-        if(victory&&!still)confetti(c,w*.5,h*.5,Math.min(h*.8,w*.39),endAge-405,905,26);
+        if(victory&&!still)confetti(c,w*.5,h*.5,Math.min(h*.8,w*.39),endAge-Duel.finale(q),905,26);
       }
       if(q.paused)CloudRoute.tag(c,w,h,'已暂停','滚动或按 P 继续','#2453be');
       return;
     }
+    c.save();
+    GiantFX.camera(c,w,h,q,v);
+    valley(c,w,h,q.stage);
+    if(mega||q.stock||giantAge<540){
+      const shade=mega?.186:q.stock?.082:.17*(1-giantAge/540);
+      rect(c,0,0,w,h,0,'rgba(84,24,56,'+Math.max(0,shade)+')');
+    }
+    if(mega&&!still)GiantFX.streaks(c,w,cy,scaledR,t);
+    if(unlocked<720)GiantFX.light(c,hx,cy,size*.75,t,unlocked/720);
     const shielded=Duel.guarded(q);
     const danger=q.orb&&!shielded;
     oval(c,hx,h*.807,size*.47,size*.067,'#1b375657');
@@ -2543,8 +2893,16 @@ const LanternTrip=(()=>{
     const wind=q.warning?clamp(1-(q.nextAt-t)/Duel.wind,0,1):0;
     const bob=still?0:Math.sin(t*.006)*size*.016;
     hero(c,hx-recoil,cy+bob,size*f,Duel.full(q)?2:0,shielded,false,hit,1-f);
-    monster(c,ex+knock*size*.095+shake+size*.057*wind,cy-knock*size*.117+hover,enemySize,q.stage,blastAge<236,
+    const stunned=unlocked>=Duel.travel*.86&&unlocked<1690&&!done;
+    const mx=ex+knock*size*.095+shake+size*.057*wind+(stunned?size*.061:0);
+    monster(c,mx,cy-knock*size*.117+hover,enemySize,q.stage,blastAge<236||stunned,
       aerial?.27*Math.sin(anim*.012):knock);
+    if(stunned){
+      for(let i=0;i<3;i++){
+        const a=i*tau/3+t*.008;
+        star(c,mx+size*.377*Math.cos(a),cy-size*(.582+.087*Math.sin(a)),size*.089,a*.24);
+      }
+    }
     if(q.warning){
       const px=ex+size*.42,py=cy-size*.54;
       dot(c,px,py,ballR*.81,'#f34b47',ink,2);
@@ -2552,10 +2910,11 @@ const LanternTrip=(()=>{
       ball(c,far,sy,ballR*(.32+.51*wind),anim,'red');
     }
     // Separate paths for outgoing fire and incoming magic keep both visible.
-    if(!done&&!Duel.lesson(q)&&(q.charge||(!q.fire&&q.phase==='ready'))){
-      const chargeX=fx+size*.09,chargeY=cy-size*.19;
-      const r=ballR*(.42+.204*amount)*(1+.047*glow);
-      ball(c,chargeX,chargeY,r,anim,'fire');
+    if(!done&&!Duel.lesson(q)&&(q.charge||(!q.fire&&(q.phase==='ready'||q.stock)))){
+      const chargeX=fx+size*(q.stock?.29:.09),chargeY=cy-size*(q.stock?.31:.19);
+      const r=q.stock?radius*(.42+.109*amount):ballR*(.42+.204*amount)*(1+.047*glow);
+      if(q.stock)GiantFX.sun(c,chargeX,chargeY,r,t,false,still);
+      else ball(c,chargeX,chargeY,r,anim,'fire');
       if(amount>0&&!still){
         for(let k=0;k<9;k++){
           const p=(anim/590+k*.316)%1,a=k*2.38+anim*.0015;
@@ -2567,9 +2926,13 @@ const LanternTrip=(()=>{
     const orbPos=progress=>far+(fx-far)*progress;
     if(q.orb)gate(c,orbPos(.83),sy,Math.min(h*.178,ballR*1.64),anim,danger&&Duel.golden(q));
     if(q.fire){
-      const p=(t-q.fire.at)/Duel.travel;
-      const x=fx+size*.09+(tx-fx-size*.09)*p,y=cy-size*(.19*(1-p)+.265*Math.sin(Math.PI*p));
-      ball(c,x,y,ballR*(1.22+.109*Math.sin(p*3.14)),anim,'fire',still?0:2.87);
+      const a=(t-q.fire.at)/q.fire.duration;
+      const p=mega?a*(.775+.225*a):a;
+      const start=fx+size*(mega?.29:.09);
+      const x=start+(tx-start)*p;
+      const y=cy-size*((mega?.31:.19)*(1-p)+(mega?.116:.265)*Math.sin(Math.PI*p));
+      if(mega)GiantFX.sun(c,x,y,radius,t,true,still);
+      else ball(c,x,y,ballR*(1.22+.109*Math.sin(p*3.14)),anim,'fire',still?0:2.87);
     }
     if(q.orb){
       const p=Duel.gap(q);
@@ -2586,15 +2949,26 @@ const LanternTrip=(()=>{
       oval(c,fx,sy,rx,ry,null,'#d5ffff',2);
       glint(c,fx+rx*.56,sy-ry*.475,rx*.84,'#ffffff');
     }
-    if(blastAge<500){
+    if(giantAge<890){
+      GiantFX.detonate(c,ex-size*.146,cy,Math.min(h*.348,w*.152),giantAge);
+    }
+    if(blastAge<500&&q.blast.source!=='giant'){
       burst(c,tx,cy,size*.635,blastAge,'#ff8e28');
       label(c,ex-size*.473,cy-size*(.309+blastAge*.00054),'−'+q.blast.dealt,font,'#ffefbe','#943510');
     }
     if(defAge<560){
       const parry=q.defense.kind==='parry';
       burst(c,fx,sy,size*.525,defAge,hurt?'#f65d53':parry?'#ffd34b':'#62f4ff');
-      label(c,hx+size*.516,cy-size*(.377+defAge*.00043),hurt?'−1':parry?'弹反！':'挡住',
+      const msg=hurt?'−1':parry?'弹反！':'挡住';
+      if(!q.defense.earned)label(c,hx+size*.516,cy-size*(.377+defAge*.00043),msg,
         font*.92,hurt?'#ffe0cb':parry?'#fff0a8':'#e5fbff',hurt?'#a6342c':parry?'#884608':'#086684');
+    }
+    c.restore();
+    if(q.giantBlast&&t-q.giantBlast.at<730){
+      const lifted=still?0:Math.min(1,giantAge/390);
+      const big=font*(1.08+.33*pulse(giantAge,274));
+      const title=q.giantBlast.dealt===Duel.giantDamage?'暴击 −'+Duel.giantDamage:'三倍暴击';
+      label(c,ex-size*.784,cy-size*(.201+.277*lifted),title,big,'#fff482','#982404');
     }
     if(!done)sockets(c,w,h,q,amount,t);
     const [tag,,,style]=Duel.hint(q);
@@ -2612,7 +2986,7 @@ const LanternTrip=(()=>{
   const s=Roll.newGame(),wheel=Roll.createWheel(),drum=Feel.drum();
   const media=window.matchMedia('(prefers-reduced-motion: reduce)');
   const storage='roll-normal-v1';
-  const prefs={device:'auto',speed:1,reverse:false,reduce:media.matches,volume:45};
+  const prefs={device:'auto',speed:1,reverse:false,reduce:media.matches,shake:true,volume:45};
   const game=$('game'),tire=$('wheel'),panel=$('panel'),audio=$('audio');
   const contexts={};
   const help={
@@ -2622,7 +2996,7 @@ const LanternTrip=(()=>{
     fish:['钓鱼','下滚放钩，咬钩后上滚收线。张力变红时先下滚放松一格，鱼会退一点。停下来鱼也会等你。钓上来后继续下滚，去找下一种鱼。'],
     weave:['织布机','上滚和下滚会往相反方向织。换向会织出一枚小花纹，试试上三格、下两格。点配色名换线，点下载保存最近 48 行的织纹。'],
     flight:['云间信使','向上轻滚一下就能起飞，松手会下落。再上滚抬升，想快点下降就下滚。每穿过一座浮岛得 1 分，飞过中间还能摘星。点速度可以放慢，按 P 暂停或继续。触屏也可以轻点画面抬升。'],
-    quest:['浮岛火球战','往上滚 5 格，火球会越蓄越大，满格自动发射。看见红球时下滚就能挡住，等它靠近金环再下滚还能弹回去。格挡不会清掉已有的蓄力。第一关红球会等你，之后要自己把握时机。过关自动回复 1 点生命，下一关等你先手。点“标准”可放慢，按 P 暂停。']
+    quest:['浮岛火球战','上滚 5 格发射。红球飞来时下滚可以格挡，等提示变黄再下滚就能弹反。连续弹反 3 次点亮三枚火焰，下一发自动变成三倍伤害的巨大火球。普通格挡或受伤会中断连击，已获得的巨大火球能带到下一关。第一关红球会等你。点“标准”可放慢，按 P 暂停，按 M 开声音。']
   };
   const anim={time:-10000,rolled:-10000,until:0,last:null,fromDepth:0,beat:-Infinity,wake:-Infinity,celebrate:-Infinity,prize:null};
   let raf=0,unroll=null,drag=null,hold=null,holding=0,announceTimer=0,tipTimer=0,tip='',replay=null,undo=null;
@@ -2645,6 +3019,7 @@ const LanternTrip=(()=>{
       if([.5,1,2].includes(p.speed))prefs.speed=p.speed;
       if(typeof p.reverse==='boolean')prefs.reverse=p.reverse;
       if(typeof p.reduce==='boolean')prefs.reduce=p.reduce;
+      if(typeof p.shake==='boolean')prefs.shake=p.shake;
       if(Number.isFinite(p.volume))prefs.volume=Roll.clamp(p.volume,0,100);
       const book=data.album;
       if(book&&Number.isSafeInteger(book.count)&&book.count>=0&&Array.isArray(book.record)
@@ -2702,6 +3077,20 @@ const LanternTrip=(()=>{
   function notice(what,delay=1800){
     clearTimeout(tipTimer);tip=what;update();
     tipTimer=setTimeout(()=>{tip='';update();},delay);
+  }
+  function showCombo(q){
+    const el=$('combo'),firing=!!q.fire?.giant;
+    const active=q.stock>0||firing,lit=active?Duel.comboSize:Duel.progress(q);
+    const label=Duel.result(q)?'最高 '+q.bestStreak+' 连':active?
+      ('巨大火球'+(q.stock>1?' ×'+q.stock:'')):q.streak?q.streak+' 连击':'连击';
+    const state=active?'ready':q.clock-q.breakAt<520?'broken':'normal';
+    write($('comboLabel'),label);
+    el.dataset.state=state;
+    el.dataset.count=q.streak;el.dataset.stock=q.stock;
+    for(let i=0;i<Duel.comboSize;i++)el.children[i+1].classList.toggle('lit',i<lit);
+    const text='连续弹反 '+q.streak+' 次。'+(q.stock?'巨大火球余 '+q.stock+' 发。':'再弹反 '+(Duel.comboSize-Duel.progress(q))+' 次获得巨大火球。');
+    el.setAttribute('aria-label',text);
+    return text;
   }
   function renderUI(){
     const meter1=(...args)=>meter($('meterA'),...args),meter2=(...args)=>meter($('meterB'),...args);
@@ -2794,10 +3183,10 @@ const LanternTrip=(()=>{
     if(s.mode==='quest'){
       const q=s.quest,[tag,line,icon,style]=Duel.hint(q),live=Duel.running(q);
       const verb=q.paused?'继续':live?'暂停':Duel.result(q)?'再战':'蓄力';
-      const brief='第 '+(q.stage+1)+' 关。小滚生命 '+q.hp+'。蓄力 '+q.charge+'/5。'+Duel.foes[q.stage].name+' 剩 '+q.enemy+' 点。';
+      const brief='第 '+(q.stage+1)+' 关。小滚生命 '+q.hp+'。蓄力 '+q.charge+'/5。'+Duel.foes[q.stage].name+' 剩 '+q.enemy+' 点。'+showCombo(q);
       meter1('quest','关卡',(q.stage+1)+'/'+Duel.foes.length);
       meter2('star','弹反',q.parries);
-      status(s.records.clears?'通关 '+s.records.clears+' 次':'','ok');save();
+      status((Duel.result(q)||q.phase==='ready')&&s.records.clears?'通关 '+s.records.clears+' 次':'','ok');save();
       alt('speed',q.gentle?'切到标准速度':'切到慢速',q.gentle?'慢速':'标准');
       $('alt').setAttribute('aria-pressed',String(q.gentle));
       extra(live?'pause':'play',verb+'（P）',verb);
@@ -2819,7 +3208,7 @@ const LanternTrip=(()=>{
     if(!c||w<=0||h<=0)return;
     const elapsed=start=>prefs.reduce?10000:Roll.clamp(time-start,0,10000);
     const v={
-      now:time,reduce:prefs.reduce,age:elapsed(anim.time),last:anim.last,beat:elapsed(anim.beat),
+      now:time,reduce:prefs.reduce,shake:prefs.shake&&!prefs.reduce,age:elapsed(anim.time),last:anim.last,beat:elapsed(anim.beat),
       wake:elapsed(anim.wake),celebrate:elapsed(anim.celebrate),fromDepth:anim.fromDepth,
       playIndex:replay?.at??-1,prize:anim.prize && { ...anim.prize,age:elapsed(anim.prize.at) }
     };
@@ -3029,6 +3418,7 @@ const LanternTrip=(()=>{
   }
   function showSettings(){
     endPress();wheel.clear();stopReplay();pauseGames();
+    $('quakeRow').hidden=s.mode!=='quest';
     $('manual').innerHTML='<strong>'+icon(s.mode)+help[s.mode][0]+'</strong><p>'+help[s.mode][1]+'</p>';
     $('settings').showModal();$('settings').scrollTop=0;
   }
@@ -3085,6 +3475,8 @@ const LanternTrip=(()=>{
     prefs.speed=Number($('sense').value);
     prefs.reverse=$('reverse').checked;
     prefs.reduce=$('less').checked;
+    prefs.shake=$('quake').checked;
+    $('quake').disabled=prefs.reduce;
     prefs.volume=Number($('volume').value);
     AudioToy.setVolume(prefs.volume/100);
     document.documentElement.classList.toggle('reduce',prefs.reduce);
@@ -3194,6 +3586,7 @@ const LanternTrip=(()=>{
     });
     $('inputType').value=prefs.device;$('sense').value=String(prefs.speed);
     $('reverse').checked=prefs.reverse;$('less').checked=prefs.reduce;$('volume').value=prefs.volume;
+    $('quake').checked=prefs.shake;$('quake').disabled=prefs.reduce;
     all('#settings input,#settings select').forEach(el=>el.addEventListener('input',setPrefs));
     AudioToy.setVolume(prefs.volume/100);
     document.documentElement.classList.toggle('reduce',prefs.reduce);
