@@ -3495,15 +3495,37 @@ const Groove=(()=>{
     const start=Math.max(q.take[0].at,stop-24);
     const ac=new OfflineAudioContext(1,Math.ceil((stop-start+tail)*rate),rate);
     const mix=ac.createGain();mix.gain.value=.72;mix.connect(ac.destination);
-    const kit=instrument(ac,mix);
+    const kit=instrument(ac,mix),events=[];
     for(let n=0;n<q.take.length;n++){
       const s=q.take[n],to=Math.min(stop+.0001,q.take[n+1]?.at??Infinity);
       for(let i=Math.max(0,Math.ceil((start-s.at)*4/s.spb));s.at+i*s.spb/4<to;i++){
-        kit.beat(s.track,i,s.spb,Math.max(0,s.at+i*s.spb/4-start),true,false)
+        events.push({t:Math.max(0,s.at+i*s.spb/4-start),track:s.track,i,spb:s.spb})
       }
     }
-    for(const e of q.tape)if(e.at>=start)kit.accent(e,e.at-start,e.track);
-    return (await ac.startRendering()).getChannelData(0)
+    for(const e of q.tape)if(e.at>=start)events.push({t:e.at-start,track:e.track,accent:e});
+    // Keep only the next half-second of sources connected. Rendering in a
+    // single context lets release tails and filters ring across every block.
+    events.sort((a,b)=>a.t-b.t);
+    const step=typeof ac.suspend==='function'&&typeof ac.resume==='function' ? .5 : Infinity;
+    let cursor=0,until=0;
+    function schedule(){
+      until+=step;
+      // Leave room for the browser to round suspension to a render quantum.
+      while(cursor<events.length&&events[cursor].t<until+.012){
+        const ev=events[cursor++];
+        if(ev.accent)kit.accent(ev.accent,ev.t,ev.track);
+        else kit.beat(ev.track,ev.i,ev.spb,ev.t,true,false)
+      }
+      return cursor<events.length?ac.suspend(until):null
+    }
+    let pause=schedule();
+    const rendering=ac.startRendering();
+    while(pause){
+      await pause;
+      pause=schedule();
+      await ac.resume()
+    }
+    return (await rendering).getChannelData(0)
   }
   return {pump,play,stop,bounce}
 })();
@@ -4000,9 +4022,16 @@ const AudioToy = (() => {
   function rhythm(q){
     if(enabled&&volume&&ctx?.state==='running'&&!document.hidden)Groove.pump(q,ctx,bus);
   }
+  const recordings=new WeakMap();
   async function liveMix(q){
+    const last=q.tape.at(-1),saved=recordings.get(q);
+    if(!last)return null;
+    if(saved?.last===last)return saved.file;
     const samples=await Groove.bounce(q);
-    return samples?encode(samples,44100):null
+    if(!samples)return null;
+    const file=encode(samples,44100);
+    recordings.set(q,{last,file});
+    return file
   }
   function encode(buf,rate){
     const result=new ArrayBuffer(44+buf.length*2),v=new DataView(result);
@@ -11957,7 +11986,7 @@ const Concert=(()=>{
   }
   function dashboard(c,W,q,v,t,b,hot){
     const zen=q.mode==='relax',far=q.mode==='endless',song=Rhythm.songs[q.track];
-    const ready=q.phase==='ready',tight=W<527;
+    const ready=q.phase==='ready';
     const z=min(1.08,W/487),edge=min(16,W*.022),w=157,H=53;
     c.save();c.translate(edge,12);c.scale(z,z);
     rect(c,0,0,w,H,20,'#191534f2','#ffe999',2.5);
@@ -11981,11 +12010,13 @@ const Concert=(()=>{
       text(c,ok?'达标  '+q.caught+' 拍':'命中  '+q.caught+' / '+q.need,-sw/2,36.5,16.9,ok?mint:gold,900)
     }
     c.restore();
-    const center=W*.5;
+    // Fit the lettering and its bounce between the two different-width badges.
+    const room=W-2*edge-(w+sw)*z;
+    const center=W*.5+(w-sw)*z*.5*clamp((240-room)/50,0,1);
     if(ready){
-      const sz=min(42,W*.072);
+      const sz=min(42,W*.072,room*.217);
       title(c,zen?'自由演奏':'节奏大师',center,38,sz,['#fffedc','#ffe868','#ffac27'],ink,'#b42670');
-      if(!tight)for(const d of [-1,1])glint(c,center+d*sz*2.45,38,9+2*cos(b*PI),white)
+      if(room>sz*5.8)for(const d of [-1,1])glint(c,center+d*sz*2.45,38,9+2*cos(b*PI),white)
     }else if(q.time<0){
       const n=clamp(Math.ceil(-q.time/q.spb),1,4),k=(-q.time/q.spb)%1;
       title(c,String(n),center,40,(v.reduce?43:42+10*k)*min(1,W/391),white,ink,'#e75684')
@@ -11997,7 +12028,9 @@ const Concert=(()=>{
       const hue=zen?mint:miss&&display?'#ffcfea':bright||hot?gold:white;
       const scale=v.reduce?1:1+max(0,1-age/.19)*.16;
       const small=!zen&&(display||hot);
-      title(c,word,center,small?29:38,scale*min(34,W*.065),hue,ink,hot?'#dd426c':'#5d3896');
+      const wide=display&&last?.kind==='gliss';
+      const cap=wide?room/(last.points>=100?5.44:4.91):room/(q.combo>999?5.7:4.6);
+      title(c,word,center,small?29:38,min(cap,scale*min(34,W*.065)),hue,ink,hot?'#dd426c':'#5d3896');
       if(small){
         const sub=miss?'下一拍继续':(hot?'×2   ':'')+q.combo+' 连击';
         title(c,sub,center,58,min(18.5,W*.038),white,ink,ink)
@@ -12034,7 +12067,7 @@ const Concert=(()=>{
       c.rotate(i+t*4.5);rect(c,-2.7,-5,5.4,10,1,[white,gold,pink,mint][i%4]);c.restore()
     }
     const x=narrow?W/2:W*.645,y=narrow?133:70;
-    Booth.draw(c,narrow?W*.5:W*.235,narrow?92:221,narrow?.57*z:1.17*z,t,b,q,v.reduce,ok);
+    Booth.draw(c,narrow?W*.5:W*.235,narrow?98:221,narrow?.50*z:1.17*z,t,b,q,v.reduce,ok);
     c.save();c.translate(x,y+(1-u)*19);c.scale(z,z);
     const name=won?(q.misses?'四曲通关！':'全场全连！'):clear?'第 '+q.level+' 曲达标':far?'无尽演出':'再练一次';
     title(c,name,0,0,narrow?33:44,ok?['#fffbea','#ffda51','#ff973c']:white,ink,'#95346d');
